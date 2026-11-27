@@ -1,0 +1,37 @@
+# Two presses, one film. Humans are printed from wood; the Composite is engraved in copper.
+# The prompt text sets what is generated; `grade` pulls every generated image toward the same ink, paper and grain,
+# so plates made on different days still cut together.
+
+woodcut:
+  prompt: >
+    A richly detailed relief print: wood engraving and linocut, in the tradition of 1920s-30s wordless novels.
+    Deep solid black masses; light is made only by carved white lines that follow the form (gouge marks curve around
+    faces, cloth and walls); dense tonal cross-hatching in the half-tones; strong single-source cinematic lighting,
+    film-noir composition, deep perspective. Printed in black ink on warm off-white paper with a single second colour,
+    a sickly sodium amber, used sparingly on lights only. Visible carving texture and paper grain. Expressive, precise,
+    adult, unsettling. Anatomically correct people with real weight.
+  negative: >
+    cartoon, anime, comic-book colouring, flat vector art, gradients, airbrush, photorealism, 3D render, glossy,
+    bright colours, more than one accent colour, text, captions, signatures, borders, frames.
+  grade: {duotone: ["#14110d", "#efe6d2"], duotone_amount: 0.75, keep_colour: 2.2, contrast: 1.08, grain: 0.05, paper: 1.0, vignette: 0.25, misreg: 4}
+
+woodcut_green:
+  prompt: >
+    A richly detailed relief print: wood engraving and linocut, in the tradition of 1920s-30s wordless novels.
+    Deep solid black masses; light is made only by carved white lines that follow the form; dense tonal cross-hatching;
+    strong single-source cinematic lighting, deep one-point perspective. Printed in black ink on warm off-white paper
+    with a single second colour, an oxidized copper green, used on the machinery only. Visible carving texture.
+  negative: >
+    cartoon, anime, flat vector art, gradients, photorealism, 3D render, glossy, bright colours, text, signatures, borders.
+  grade: {duotone: ["#121411", "#ebe6d6"], duotone_amount: 0.72, keep_colour: 2.2, contrast: 1.06, grain: 0.05, paper: 1.0, vignette: 0.25, misreg: 4}
+
+engraving:
+  prompt: >
+    An 18th-19th century copperplate anatomical engraving, like a plate from a surgical atlas crossed with an
+    engineering manual. Extremely fine burin lines: curved contour hatching that wraps the anatomy, ruled straight
+    hatching and dimension lines on the machinery, stipple in the deepest shadows. Sepia-black ink on cream laid paper,
+    a wide plain paper margin, no colour except where asked. Clinical, detached, beautiful and wrong.
+  negative: >
+    cartoon, comic, vector, gradients, photorealism, 3D render, colour wash (unless asked), modern objects, text labels,
+    letters, numbers, signatures, borders.
+  grade: {ground: "#efe6cf", duotone: ["#1c1510", "#efe6cf"], duotone_amount: 0.8, keep_colour: 2.5, contrast: 1.04, grain: 0.03, paper: 1.4, vignette: 0.12}

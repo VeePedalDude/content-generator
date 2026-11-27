@@ -1,0 +1,104 @@
+"""Content-addressed image store.
+
+Every request has a digest (prompt + size + model + settings + references). The file is
+assets/<section>/<shot>/<layer>[_pose]__<digest>.png, and assets/manifest.json maps each key to the
+current digest. Change a prompt and only that image is made again; change nothing and nothing is paid for.
+Every call is appended to assets/ledger.jsonl (time, key, model, endpoint, usage, estimated cost).
+"""
+from __future__ import annotations
+import io
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from . import providers
+from .prompts import Request
+
+
+class Store:
+    def __init__(self, proj):
+        self.proj = proj
+        self.dir = proj.root / "assets"
+        self.dir.mkdir(exist_ok=True)
+        self.mpath = self.dir / "manifest.json"
+        self.manifest = json.loads(self.mpath.read_text()) if self.mpath.exists() else {}
+
+    def _file(self, req: Request) -> Path:
+        d = req.digest(self.proj.image)
+        p = self.dir / f"{req.key.replace('/', '_')}__{d}.png"
+        return p
+
+    def path(self, key: str) -> Path | None:
+        """The current file for a key, if it has been generated."""
+        m = self.manifest.get(key)
+        if not m:
+            return None
+        p = self.dir / m["file"]
+        return p if p.exists() else None
+
+    def have(self, req: Request) -> bool:
+        return self._file(req).exists()
+
+    def save_manifest(self):
+        self.mpath.write_text(json.dumps(self.manifest, indent=1, sort_keys=True))
+
+    def ensure(self, req: Request, provider: str | None = None, log=print) -> Path:
+        p = self._file(req)
+        if p.exists():
+            self._record(req, p, cached=True)
+            return p
+        refs = []
+        for k in req.refs:
+            rp = self.path(k)
+            if rp is None:
+                raise RuntimeError(f"{req.key}: reference '{k}' has not been generated yet (run `cgen gen --refs` first, or generate pose 0 before the rest)")
+            refs.append(rp)
+        name = provider or self.proj.image["provider"]
+        gen = providers.get(name)
+        log(f"  generating {req.key} ({req.kind}, {req.size}{', ' + str(len(refs)) + ' refs' if refs else ''}) via {name}")
+        t0 = time.time()
+        png, info = gen(req, self.proj.image, refs)
+        im = Image.open(io.BytesIO(png))
+        im.load()
+        if req.kind in ("cutout", "poses"):
+            im = ensure_alpha(im, chroma=self.proj.image.get("cutout_mode") == "chroma")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        im.save(p)
+        self._record(req, p, cached=False)
+        with open(self.dir / "ledger.jsonl", "a") as f:
+            f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "key": req.key, "provider": name,
+                                "model": self.proj.image.get("model"), "secs": round(time.time() - t0, 1),
+                                "est_usd": 0 if name == "mock" else self.proj.image.get("price_per_image", 0),
+                                **info}) + "\n")
+        return p
+
+    def _record(self, req, p, cached):
+        self.manifest[req.key] = {"file": p.name, "kind": req.kind, "prompt": req.prompt, "size": req.size}
+        self.save_manifest()
+
+
+def ensure_alpha(im: Image.Image, chroma=False) -> Image.Image:
+    """Make sure a cutout really is cut out. If the model returned an opaque image, key out the
+    background: pure green when we asked for chroma, otherwise whatever flat colour fills the border."""
+    im = im.convert("RGBA")
+    a = np.asarray(im).astype(np.float32)
+    alpha = a[..., 3]
+    if (alpha < 250).mean() > 0.02:          # already has real transparency
+        return im
+    rgb = a[..., :3]
+    if chroma:
+        key = np.array([0, 255, 0], np.float32)
+    else:
+        border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+        key = np.median(border, axis=0)
+    dist = np.sqrt(((rgb - key) ** 2).sum(-1))
+    lo, hi = 30.0, 90.0
+    new_a = np.clip((dist - lo) / (hi - lo), 0, 1) * 255
+    if chroma:                                # despill green fringes
+        g = rgb[..., 1]; m = np.maximum(rgb[..., 0], rgb[..., 2])
+        rgb[..., 1] = np.where(g > m, m, g)
+    out = np.dstack([rgb, new_a]).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")

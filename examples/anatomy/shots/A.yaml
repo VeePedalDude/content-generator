@@ -1,0 +1,289 @@
+# Section A — "Continuation" (bars 1-55, 1:59.2). Opens mid-run; it is also how the film ends.
+# Bars are local to the section. Footfalls land on group downbeats (events: falls).
+# Camera tracks backward in front of Marek, so the corridor plate flies away (tunnel speed < 0) while he holds size.
+
+events:
+  clock:   {every: [9, 14, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]}   # forward 2, back 1, on a continuous eighth count
+  clock2:  {every: [41, 44, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]}
+  relays:  {every: [15, 20, [0, 3, 6, 8, 11, 12]]}                         # the extra joint flexes on the relay ticks
+  pistons: {every: [21, 34, [0, 6]]}
+  tubes:   {downbeats: [1, 55]}
+  hit:     {at: ["49:0"]}
+
+shots:
+  # ---------------------------------------------------------------- Marek's corridor (woodcut)
+  - id: A01
+    bars: [1, 4]
+    style: woodcut
+    note: Mid-run, no lead-in. The camera backs away at his pace.
+    camera: {shake: {events: falls, amp: 5}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.22}}]
+    layers:
+      - {id: corridor, lib: corridor, tunnel: {speed: -0.32, factor: 2.0, origin: [960, 540]}}
+      - id: marek
+        lib: marek_run_front
+        x: 960
+        y: 1000
+        height: 640
+        cycle: {events: falls, per_step: 2}
+        puppet: [{bob: {events: falls, amp: 12}}, {jitter: {amp: 1}}]
+
+  - id: A02
+    bars: [5, 2]
+    style: woodcut
+    note: Over his shoulder; the corridor ahead is just as long.
+    camera: {shake: {events: falls, amp: 6}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.22}}]
+    layers:
+      - {id: corridor, lib: corridor, tunnel: {speed: 0.32, factor: 2.0, origin: [960, 540]}}
+      - id: marek
+        lib: marek_run_back
+        x: 560
+        y: 1360
+        height: 1150
+        parallax: 0.3
+        cycle: {events: falls, per_step: 2}
+        puppet: [{bob: {events: falls, amp: 18}}]
+
+  - id: A03
+    bars: [7, 2]
+    style: woodcut
+    camera: {shake: {events: falls, amp: 7}}
+    fx: [{flicker: {events: tubes, base: 0.84, amount: 0.25}}]
+    layers:
+      - {id: corridor, lib: corridor, blur: 3, tunnel: {speed: -0.32, factor: 2.0, origin: [960, 540]}}
+      - id: marek
+        lib: marek_mcu
+        x: 960
+        y: 1120
+        height: 1000
+        cycle: {events: falls, per_step: 1}
+        puppet: [{bob: {events: falls, amp: 16}}, {breathe: {events: falls, amp: 0.012}}]
+
+  - id: A04
+    bars: [9, 2]
+    style: woodcut
+    note: The door, and the clock above it. Push in.
+    camera: {zoom: [[0, 1.0], [1, 1.35]], shake: {events: falls, amp: 4}}
+    fx: [{flicker: {events: tubes, base: 0.88, amount: 0.18}}]
+    layers:
+      - {id: end, lib: corridor_end}
+
+  - id: A05
+    bars: [11, 2]
+    style: woodcut
+    note: The second hand ticks forward two and back one, on the eighths.
+    camera: {zoom: [[0, 1.0], [1, 1.05]]}
+    layers:
+      - {id: face, lib: clock_face, overscan: 1.06}
+      - {id: hand, lib: clock_second_hand, x: 960, y: 540, height: 470, anchor: [0.5, 0.75], tick: {events: clock, steps: [6, 6, -6]}}
+
+  - id: A06
+    bars: [13, 2]
+    style: woodcut
+    note: Low under the clock as he passes beneath it.
+    camera: {zoom: [[0, 1.0], [1, 1.08]], shake: {events: falls, amp: 5}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
+    layers:
+      - {id: clock, lib: clock_low}
+      - id: marek
+        lib: marek_run_front
+        x: 960
+        y: [[0, 1500], [1, 2300]]
+        height: [[0, 900], [1, 1500]]
+        cycle: {events: falls, per_step: 2}
+        puppet: [{bob: {events: falls, amp: 14}}]
+
+  - id: A07
+    bars: [15, 2]
+    style: woodcut
+    note: Alongside him; the wall slides past.
+    camera: {shake: {events: falls, amp: 3}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
+    layers:
+      - {id: wall, lib: corridor_side, fit: none, height: 1080, anchor: [0, 0], x: 0, y: 0, scroll: {x: 520}}
+      - id: marek
+        lib: marek_run_side
+        x: 900
+        y: 1010
+        height: 760
+        cycle: {events: falls, per_step: 4}
+        puppet: [{bob: {events: falls, amp: 10}}]
+
+  - id: A08
+    bars: [17, 3]
+    style: woodcut
+    note: His hand. The extra joint flexes on the relay ticks.
+    camera: {shake: {events: falls, amp: 8}, drift: 6}
+    layers:
+      - {id: bg, lib: corridor_soft, blur: 14, tunnel: {speed: -0.3}}
+      - id: hand
+        lib: marek_hand
+        x: 960
+        y: 560
+        height: 1250
+        anchor: [0.5, 0.5]
+        cycle: {events: relays, per_step: 2, order: [1, 0]}
+        puppet: [{bob: {events: falls, amp: 14}}]
+
+  - id: A09
+    bars: [20, 1]
+    style: woodcut
+    note: It closes into a fist.
+    camera: {shake: {events: falls, amp: 8}}
+    layers:
+      - {id: bg, lib: corridor_soft, blur: 14, tunnel: {speed: -0.3}}
+      - id: hand
+        lib: marek_hand
+        x: 960
+        y: 560
+        height: 1250
+        anchor: [0.5, 0.5]
+        keys: [["20:0", 0], ["20:6", 2]]
+        puppet: [{bob: {events: falls, amp: 14}}]
+
+  # ---------------------------------------------------------------- the Composite (engraving)
+  - id: A10
+    bars: [21, 4]
+    style: engraving
+    note: Hard cut to the other press. The plate is engraved before our eyes, pass by pass.
+    camera: {zoom: [[0, 1.0], [1, 1.06]]}
+    caption: {text: "Pl. I — the one who is followed", style: plate, from: "21:6", until: "35", pos: [700, 1016], color: "#1c1510", size: 30}
+    layers:
+      - {id: sheet, lib: eng_corridor, reveal: [[0, 0.0], [0.4, 1.0, linear]], reveal_mode: passes}
+      - id: comp
+        lib: composite_walk
+        x: 960
+        y: 1010
+        height: 860
+        cycle: {events: falls, per_step: 1}
+        reveal: [[0, 0.0], [0.5, 1.0, linear]]
+        reveal_mode: passes
+        puppet: [{squash: {events: pistons, amp: 0.02}}, {bob: {events: falls, amp: 6}}]
+
+  - id: A11
+    bars: [25, 2]
+    style: engraving
+    note: Three magnification roundels fly to the margins.
+    caption: {text: "Pl. I — the one who is followed", style: plate, pos: [700, 1016], color: "#1c1510", size: 30}
+    layers:
+      - {id: sheet, lib: eng_corridor}
+      - {id: comp, lib: composite_walk, x: 960, y: 1010, height: 860, cycle: {events: falls}, puppet: [{squash: {events: pistons, amp: 0.02}}]}
+      - {id: r1, lib: roundel_hands,  height: 360, anchor: [0.5, 0.5], x: [[0, 900], [0.35, 330]], y: [[0, 720], [0.35, 300]], scale: [[0, 0.1], [0.35, 1.0]]}
+      - {id: r2, lib: roundel_lung,   height: 360, anchor: [0.5, 0.5], x: [[0.2, 930], [0.55, 1590]], y: [[0.2, 420], [0.55, 300]], scale: [[0.2, 0.0], [0.55, 1.0]]}
+      - {id: r3, lib: roundel_cables, height: 360, anchor: [0.5, 0.5], x: [[0.4, 1000], [0.75, 1590]], y: [[0.4, 760], [0.75, 760]], scale: [[0.4, 0.0], [0.75, 1.0]]}
+
+  - id: A12
+    bars: [27, 4]
+    style: engraving
+    note: Pull back. Deep in the corridor, what it flees.
+    camera: {zoom: [[0, 1.25], [1, 0.95]]}
+    caption: {text: "Pl. I — the one who is followed", style: plate, pos: [700, 1016], color: "#1c1510", size: 30}
+    layers:
+      - {id: sheet, lib: eng_corridor}
+      - {id: them, lib: pursuers, x: 960, y: 600, height: [[0, 120], [1, 200]], puppet: [{jitter: {amp: 2}}, {bob: {events: falls, amp: 3}}]}
+      - {id: comp, lib: composite_walk, x: 1300, y: 1080, height: 980, cycle: {events: falls}, puppet: [{squash: {events: pistons, amp: 0.02}}]}
+
+  - id: A13
+    bars: [31, 2]
+    style: engraving
+    note: Push to the jaw and the gear.
+    camera: {zoom: [[0, 1.6], [1, 2.8]], y: [[0, -260], [1, -330]]}
+    caption: {text: "Pl. I — the one who is followed", style: plate, pos: [700, 1016], color: "#1c1510", size: 30}
+    layers:
+      - {id: sheet, lib: eng_corridor}
+      - {id: comp, lib: composite_walk, x: 960, y: 1010, height: 860, cycle: {events: pistons}, puppet: [{squash: {events: pistons, amp: 0.03}}]}
+
+  - id: A14
+    bars: [33, 2]
+    style: engraving
+    note: A madder wash blooms on the lung. Then a hard cut back to wood.
+    caption: {text: "Pl. I — the one who is followed", style: plate, pos: [700, 1016], color: "#1c1510", size: 30}
+    fx: [{bloom: {at: [930, 470], color: "#a8443e", r: [[0, 10], [0.7, 260]], amount: [[0, 0], [0.5, 0.85]]}}]
+    layers:
+      - {id: sheet, lib: eng_corridor}
+      - {id: comp, lib: composite_walk, x: 960, y: 1010, height: 860, cycle: {events: pistons}, puppet: [{squash: {events: pistons, amp: 0.03}}]}
+
+  # ---------------------------------------------------------------- the corridor again, the door, the doors
+  - id: A15
+    bars: [35, 3]
+    style: woodcut
+    camera: {shake: {events: falls, amp: 5}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.22}}]
+    layers:
+      - {id: corridor, lib: corridor, tunnel: {speed: -0.32, factor: 2.0, origin: [960, 540]}}
+      - {id: marek, lib: marek_run_front, x: 960, y: 1000, height: 640, cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 12}}, {jitter: {amp: 1}}]}
+
+  - id: A16
+    bars: [38, 3]
+    style: woodcut
+    note: The same door. Have I passed it before?
+    camera: {zoom: [[0, 1.05], [1, 1.5]], shake: {events: falls, amp: 4}}
+    fx: [{flicker: {events: tubes, base: 0.88, amount: 0.18}}]
+    layers:
+      - {id: end, lib: corridor_end}
+
+  - id: A17
+    bars: [41, 2]
+    style: woodcut
+    camera: {zoom: [[0, 1.0], [1, 1.08]], shake: {events: falls, amp: 5}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
+    layers:
+      - {id: clock, lib: clock_low}
+      - {id: marek, lib: marek_mcu, x: 960, y: 1180, height: 980, cycle: {events: falls}, puppet: [{bob: {events: falls, amp: 16}}]}
+
+  - id: A18
+    bars: [43, 2]
+    style: woodcut
+    camera: {zoom: [[0, 1.05], [1, 1.1]]}
+    layers:
+      - {id: face, lib: clock_face, overscan: 1.06}
+      - {id: hand, lib: clock_second_hand, x: 960, y: 540, height: 470, anchor: [0.5, 0.75], tick: {events: clock2, steps: [6, 6, -6]}}
+
+  - id: A19
+    bars: [45, 2]
+    style: woodcut
+    camera: {shake: {events: falls, amp: 8}}
+    fx: [{flicker: {events: tubes, base: 0.82, amount: 0.28}}]
+    layers:
+      - {id: corridor, lib: corridor, blur: 3, tunnel: {speed: -0.4, factor: 2.0, origin: [960, 540]}}
+      - {id: marek, lib: marek_mcu, x: 960, y: 1120, height: 1000, cycle: {events: falls}, puppet: [{bob: {events: falls, amp: 18}}, {breathe: {events: falls, amp: 0.015}}]}
+
+  - id: A20
+    bars: [47, 2]
+    style: woodcut
+    note: His point of view; the doors rush at us. Silence from 48:6.
+    camera: {zoom: [[0, 1.0], [0.8, 2.4, in], [1, 2.9, linear]], shake: {events: falls, amp: 10}}
+    layers:
+      - {id: doors, lib: doors_double}
+
+  - id: A21
+    bars: [49, 1]
+    style: woodcut
+    note: The hit. Light.
+    camera: {zoom: [[0, 1.12], [1, 1.0, out]]}
+    fx:
+      - {fade: {level: [[0, 0.0], [0.5, 1.0, out]], to: "#ffffff"}}
+      - {glow: {events: hit, amount: 0.6, decay: 2, color: "#D9A441"}}
+    layers:
+      - {id: light, lib: doors_burst}
+
+  - id: A22
+    bars: [50, 4]
+    style: woodcut
+    note: Outside. Block 17, and the snow; he runs away from us.
+    camera: {zoom: [[0, 1.0], [1, 1.05]]}
+    fx: [{snow: {count: 500, speed: 70, size: 3}}]
+    layers:
+      - {id: blocks, lib: block17}
+      - {id: marek, lib: marek_run_back, x: [[0, 960], [1, 1010]], y: [[0, 1020], [1, 760]], height: [[0, 560], [1, 190]], cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 6}}]}
+
+  - id: A23
+    bars: [54, 2]
+    style: woodcut
+    note: The doors swing shut on no one.
+    fx: [{snow: {count: 400, speed: 60, size: 3}}]
+    layers:
+      - {id: entrance, lib: block17_entrance}
+      - {id: left,  lib: door_leaf, x: 812, y: 560, height: 500, anchor: [0, 0.5], sx: [[0, 0.2], [0.25, 1.0], [0.45, 0.6], [0.65, 0.95], [0.8, 0.85], [1, 1.0]]}
+      - {id: right, lib: door_leaf, x: 1108, y: 560, height: 500, anchor: [0, 0.5], mirror: true, sx: [[0, 0.2], [0.25, 1.0], [0.45, 0.6], [0.65, 0.95], [0.8, 0.85], [1, 1.0]]}

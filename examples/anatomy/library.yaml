@@ -1,0 +1,195 @@
+# Assets made once and reused by any shot (`lib: name` in a layer). Mirrored shots (A01/A15, A04/A16 ...) share
+# their images here, which is both cheaper and right for a palindrome: the same plate, met again.
+# kinds: plate (opaque background), cutout (transparent), poses (a cut-out drawn in several poses).
+
+# ------------------------------------------------------------------ the corridor (woodcut)
+corridor:
+  kind: plate
+  style: woodcut
+  prompt: >
+    A long, narrow institutional corridor in a concrete apartment block at night, seen dead-centre in one-point
+    perspective; the vanishing point is exactly at the centre of the frame. Fluorescent tube lights in cages along the
+    ceiling every few metres, the nearest ones flaring (the only amber in the picture). Identical steel doors on both
+    walls, a worn linoleum floor with a reflective strip of light down the middle. The corridor repeats identically
+    into the far distance, so its far half looks like a smaller copy of its near half. No people.
+
+corridor_end:
+  kind: plate
+  style: woodcut
+  prompt: >
+    The same institutional corridor ending in a heavy steel door, seen dead-centre from a few metres away. Above the
+    door, a round institutional wall clock with a cracked glass face (the clock face is the only amber in the picture).
+    Fluorescent tubes on the ceiling. No people.
+
+clock_face:
+  kind: plate
+  style: woodcut
+  prompt: >
+    Extreme close-up of a round institutional wall clock filling the frame: a white face with bold numerals, the hour
+    hand near 10 and the minute hand near 2, NO second hand, a diagonal crack across the glass, a steel bezel.
+    The clock face is printed in the amber second colour; everything around it is black. Dead-centre composition.
+
+clock_second_hand:
+  kind: cutout
+  style: woodcut
+  prompt: >
+    A single thin black clock second hand, perfectly vertical, pointing straight up, with a small round counterweight
+    at its lower end and a pivot hole a quarter of the way up from the bottom. Nothing else.
+
+clock_low:
+  kind: plate
+  style: woodcut
+  prompt: >
+    Low-angle view looking up past a corridor ceiling of fluorescent tubes to a round wall clock above a steel doorway,
+    the clock high in the top centre of the frame, its face amber, strong perspective, deep shadows. No people.
+
+corridor_side:
+  kind: plate
+  style: woodcut
+  size: 1536x1024
+  prompt: >
+    A corridor wall seen flat-on from the side, as an elevation: a repeating row of identical steel doors and
+    concrete pilasters, a band of floor along the bottom with a strip of reflected light, fluorescent glow along the top.
+    The left and right edges must match so the image tiles seamlessly when repeated horizontally. No people.
+
+corridor_soft:
+  kind: plate
+  style: woodcut
+  prompt: >
+    A dark corridor with fluorescent tubes, deliberately simple and low in detail, large soft black masses and a few
+    carved highlights, to sit far out of focus behind an extreme close-up. No people.
+
+# ------------------------------------------------------------------ Marek (woodcut)
+marek_run_front:
+  kind: poses
+  style: woodcut
+  characters: [marek]
+  prompt: Marek running straight toward the viewer, full body, seen from the front, coat flaring, face strained, looking past the viewer.
+  poses:
+    - contact: left foot striking the ground in front, right arm forward
+    - passing: right knee coming through high, body at its lowest, arms crossing
+    - contact: right foot striking the ground in front, left arm forward
+    - passing: left knee coming through high, body at its lowest, arms crossing
+
+marek_run_back:
+  kind: poses
+  style: woodcut
+  characters: [marek]
+  prompt: Marek running directly away from the viewer, full body, seen from behind, coat flaring.
+  poses:
+    - contact: left foot striking the ground, right arm forward
+    - passing: right knee coming through
+    - contact: right foot striking the ground, left arm forward
+    - passing: left knee coming through
+
+marek_run_side:
+  kind: poses
+  style: woodcut
+  characters: [marek]
+  prompt: Marek running from right to left in exact side profile, full body, coat tails flying behind him, head slightly down.
+  poses:
+    - contact: front (left) foot reaching out and striking, back leg extended
+    - down: weight on the front leg, knee bent, body lowest
+    - passing: back knee swinging through high under the body
+    - up: pushing off, both feet nearly off the ground, body highest
+
+marek_mcu:
+  kind: poses
+  style: woodcut
+  characters: [marek]
+  prompt: Medium close-up of Marek running toward the viewer, head and shoulders and the top of his coat, eyes fixed past the viewer, sweat, breath.
+  poses:
+    - mouth closed, jaw set, breathing through the nose
+    - mouth open, exhaling, brow tight
+
+marek_hand:
+  kind: poses
+  style: woodcut
+  characters: [marek]
+  prompt: >
+    Extreme close-up of Marek's right hand and coat cuff as he runs, the back of the hand toward the viewer, fingers
+    pointing to the right. His index finger has one joint too many (four segments instead of three), drawn matter-of-factly.
+  poses:
+    - fingers loose and slightly open, the extra joint straight
+    - the index finger's extra joint flexing on its own, bent at a wrong angle, other fingers loose
+    - the hand closed into a tight fist, knuckles white
+
+# ------------------------------------------------------------------ the Composite (engraving)
+eng_corridor:
+  kind: plate
+  style: engraving
+  prompt: >
+    An engraved plate of a long institutional corridor in one-point perspective, drawn as a precise technical
+    perspective study: ruled lines, hatched walls, doors, ceiling lights shown as small rectangles, the vanishing point
+    at the centre. Much of the paper left plain. No figures.
+
+composite_walk:
+  kind: poses
+  style: engraving
+  characters: [composite]
+  prompt: The Composite walking toward the viewer down a corridor, full figure, its parts each moving their own way.
+  poses:
+    - the human leg forward, the strut leg behind, the mechanical arm raised, the extra-jointed arm hanging
+    - legs passing, the jaw-gear open, the piston extended, arms out of step with each other
+    - the strut leg forward and planted, the human leg trailing, the human arm reaching forward
+
+roundel_hands:
+  kind: cutout
+  style: engraving
+  characters: [composite]
+  prompt: A circular engraved magnification roundel with a thin ruled border, showing the Composite's three hands in detail (human, mechanical, extra-jointed), gripping nothing.
+roundel_lung:
+  kind: cutout
+  style: engraving
+  characters: [composite]
+  prompt: A circular engraved magnification roundel with a thin ruled border, showing a cutaway of the Composite's chest where a piston and cylinder sit inside a human ribcage in place of a lung.
+roundel_cables:
+  kind: cutout
+  style: engraving
+  characters: [composite]
+  prompt: A circular engraved magnification roundel with a thin ruled border, showing braided cables growing out of human muscle and vertebrae like roots.
+
+pursuers:
+  kind: cutout
+  style: engraving
+  characters: [marek, irena, tomasz]
+  prompt: >
+    Three small human figures (Marek, Irena and Tomasz) running toward the viewer, drawn overlapping so closely that
+    together they make one shape with six legs and too many arms, as seen by something that fears them. Engraved, small, precise.
+
+# ------------------------------------------------------------------ the end of the corridor and outside
+doors_double:
+  kind: plate
+  style: woodcut
+  prompt: >
+    Point of view down a short corridor toward a pair of closed steel double doors with push bars, seen dead-centre,
+    a thin line of hard white light along the gap between them and under them. Fluorescent tubes. No people.
+
+doors_burst:
+  kind: plate
+  style: woodcut
+  prompt: >
+    The steel double doors flung wide open, seen dead-centre from just inside: blinding white winter daylight floods in
+    through the doorway as carved rays, the door leaves swinging outward, snow blowing in, the corridor floor glowing.
+    The light is pure paper white; a little amber at the edges. No people.
+
+block17:
+  kind: plate
+  style: woodcut
+  prompt: >
+    Exterior at night in deep snow: rows of identical prefabricated concrete apartment blocks, each marked with a
+    large painted number 17, a few lit windows, sodium street lamps (amber), a trodden path across the snow leading
+    away from an entrance door in the foreground. Wide, symmetrical, cold.
+
+block17_entrance:
+  kind: plate
+  style: woodcut
+  prompt: >
+    The ground-floor entrance of a concrete apartment block at night, seen straight on: a dark recessed doorway with
+    NO doors in it (an empty opening), a lit stairwell beyond, a concrete canopy, snow drifted on the steps, a single
+    sodium lamp above (amber). Wide symmetrical composition.
+
+door_leaf:
+  kind: cutout
+  style: woodcut
+  prompt: A single plain steel door leaf with a horizontal push bar and a small wired-glass window, seen straight on, flat, nothing else.

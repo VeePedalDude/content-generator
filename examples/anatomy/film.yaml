@@ -1,0 +1,29 @@
+# The Anatomy of Escape: a palindromic cosmic-horror short (KC / VeePedalDude).
+# 415 bars of 13/8; one eighth = 4 frames at 24 fps, so every cut, footfall and music hit lands on a whole frame.
+title: The Anatomy of Escape
+size: [1920, 1080]
+grid: {fps: 24, eighths_per_bar: 13, frames_per_eighth: 4, groups: [0, 3, 6, 8, 11]}
+
+world: >
+  A nameless industrial settlement in Eastern Europe in the late 1970s: identical concrete apartment blocks,
+  a hydroelectric station, rail yards, snow. Night or overcast winter light. Everything is worn, institutional,
+  humming. Nothing is ever cheerful. No modern objects, no logos, no readable signage unless asked for.
+
+image:
+  provider: openai            # `--provider mock` builds with stand-ins and costs nothing
+  model: gpt-image-2          # any Images API model your account has; check the OpenAI docs for the newest
+  quality: high               # low | medium | high: draft a section at low first, then remake the keepers
+  plate_size: 1536x1024
+  cutout_size: 1024x1536
+  cutout_mode: transparent    # or chroma: asks for a pure green ground and keys it out
+  price_per_image: 0.25       # used only for the estimate `cgen plan` prints; set it from your OpenAI usage page
+  extra: {}                   # passed to the API unchanged
+
+events:                       # shared by every section (a section's own events: override these)
+  falls:   {downbeats: [1, 85]}                 # Marek's feet land on the group downbeats
+  falls_i: {downbeats: [1, 85], shift: "0:1"}   # Irena an eighth behind
+  falls_t: {downbeats: [1, 85], shift: "0:2"}   # Tomasz two behind
+  bars:    {bars: [1, 85]}
+
+sections:
+  A: {shots: shots/A.yaml, bars: 55, audio: audio/A.wav}

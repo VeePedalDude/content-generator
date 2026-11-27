@@ -1,0 +1,33 @@
+# Each character gets a reference sheet (`cgen gen PROJECT --refs`). After that, every image that names the
+# character is generated with the sheet attached, so the same face, coat and build come back in every shot.
+
+marek:
+  name: Marek
+  description: >
+    Man, 38, industrial engineer. Gaunt, hollow-cheeked, dark hair combed flat, clean-shaven, deep-set eyes,
+    tense jaw. Long charcoal-grey wool overcoat, dark trousers, worn leather shoes. Lean, upright, restrained.
+  ref: {style: woodcut, prompt: "Marek, standing, arms at his sides, coat closed."}
+
+irena:
+  name: Irena
+  description: >
+    Woman, 34, physician. Short dark hair cut at the jaw, pale, intent eyes, no make-up. Olive-green wool winter
+    coat (print it in black and the white of the paper; the coat is not coloured), dark scarf, low boots. Composed, clinical.
+  ref: {style: woodcut, prompt: "Irena, standing, hands in her coat pockets."}
+
+tomasz:
+  name: Tomasz
+  description: >
+    Man, 59, maintenance worker at the hydroelectric station. Heavy, broad-shouldered, weathered lined face,
+    short grey beard, thinning grey hair, heavy brown work coat with patched elbows, thick boots, big hands.
+  ref: {style: woodcut, prompt: "Tomasz, standing, hands hanging, weight on one leg."}
+
+composite:
+  name: The Composite
+  description: >
+    A diseased synthesis of human anatomy and obsolete machinery, not a robot and not a cyborg. A human ribcage and
+    spine fused with riveted iron plates; a piston and cylinder where one lung should be; one human leg and one leg
+    that is a jointed iron strut; three arms on different shoulders, one a human arm, one a mechanical arm, one with
+    an extra joint; a human jaw that meets a toothed gear; braided cables hanging from the torso. Nothing has a hinge
+    where a hinge should be. Upright, roughly human height.
+  ref: {style: engraving, prompt: "The Composite, standing, seen front-on, every part clearly drawn."}

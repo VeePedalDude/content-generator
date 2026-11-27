@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.egg-info/
+examples/*/out/
+examples/*/audio/*.wav
+# generated images: keep them out of git by default (they can be large). Remove this line to version them.
+examples/*/assets/

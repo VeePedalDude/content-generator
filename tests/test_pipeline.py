@@ -1,0 +1,115 @@
+"""Run with: python -m pytest -q"""
+import shutil
+from pathlib import Path
+
+import numpy as np
+import pytest
+from PIL import Image
+
+from cgen.grid import Grid, Events
+from cgen.motion import Keyed
+from cgen import project as P
+from cgen.assets import Store, ensure_alpha
+from cgen.prompts import all_requests, ref_requests
+from cgen.compositor import SectionRenderer
+
+EX = Path(__file__).resolve().parent.parent / "examples" / "anatomy"
+
+
+def test_grid_lands_on_whole_frames():
+    g = Grid()
+    assert g.eighth == pytest.approx(4 / 24)
+    assert g.frame("21") == 1040            # the cut to the Composite
+    assert g.frame("49") == 2496            # the doors
+    assert g.frame("21:6") == 1040 + 24
+    assert g.t(12.5) == 12.5                # plain numbers are seconds
+
+
+def test_events_phase_and_pulse():
+    g = Grid()
+    ev = Events(g.downbeats(1, 2))
+    k, u = ev.phase(g.t("1:1.5"))
+    assert k == 0 and u == pytest.approx(0.5)
+    assert ev.pulse(g.t("1:3")) == pytest.approx(1.0)
+    assert ev.index(g.t("2:0")) == 6
+
+
+def test_keyed_values():
+    k = Keyed([[0, 0.0], [1, 10.0, "linear"]])
+    assert k(0.5) == pytest.approx(5.0)
+    assert Keyed(3)(0.7) == 3
+    g = Grid()
+    k2 = Keyed([["2", 0.0], ["3", 1.0, "linear"]], g, g.t("1"), g.t("5"))
+    assert k2(0.375) == pytest.approx(0.5)
+
+
+@pytest.fixture(scope="module")
+def proj_copy(tmp_path_factory):
+    d = tmp_path_factory.mktemp("proj") / "anatomy"
+    shutil.copytree(EX, d, ignore=shutil.ignore_patterns("assets", "out", "audio"))
+    return d
+
+
+def test_project_loads_and_shots_butt(proj_copy):
+    proj = P.load(proj_copy)
+    sec = proj.sections["A"]
+    assert len(sec.shots) == 23
+    assert sec.shots[0].t0 == 0 and sec.shots[-1].t1 == pytest.approx(55 * proj.grid.bar)
+
+
+def test_library_assets_are_requested_once(proj_copy):
+    proj = P.load(proj_copy)
+    keys = [r.key for r in all_requests(proj, ["A"])]
+    assert len(keys) == len(set(keys))
+    assert "lib/corridor" in keys and "lib/marek_run_front/3" in keys
+    pose1 = next(r for r in all_requests(proj, ["A"]) if r.key == "lib/marek_run_front/1")
+    assert "ref/marek" in pose1.refs and "lib/marek_run_front/0" in pose1.refs
+
+
+def test_mock_generation_and_render(proj_copy):
+    proj = P.load(proj_copy)
+    store = Store(proj)
+    for r in ref_requests(proj) + all_requests(proj, ["A"]):
+        store.ensure(r, "mock", log=lambda *_: None)
+    again = Store(P.load(proj_copy))
+    assert all(again.have(r) for r in all_requests(proj, ["A"]))           # cached, nothing to remake
+    rnd = SectionRenderer(proj, "A", store, 0.25)
+    f = rnd.frame(proj.grid.t("21:0"))
+    assert f.shape == (270, 480, 3) and f.dtype == np.uint8
+    hit = rnd.frame(proj.grid.t("49:0"))
+    assert hit.mean() > 150                                                   # the light at the doors
+
+
+def test_alpha_keying():
+    im = Image.new("RGB", (64, 64), (250, 250, 250))
+    im.paste((10, 10, 10), (20, 20, 44, 44))
+    out = np.asarray(ensure_alpha(im))
+    assert out[0, 0, 3] == 0 and out[32, 32, 3] == 255
+
+
+def test_openai_request_shapes(monkeypatch, tmp_path):
+    """No network: check what would be sent for a text-only request and for one with references."""
+    import base64, io
+    from cgen.providers import openai_images as O
+    from cgen.prompts import Request
+    buf = io.BytesIO(); Image.new("RGBA", (8, 8)).save(buf, "PNG")
+    b64 = base64.b64encode(buf.getvalue()).decode()
+    calls = []
+
+    class R:
+        status_code = 200
+        headers = {}
+        def json(self): return {"data": [{"b64_json": b64}]}
+
+    def fake_post(url, **kw):
+        calls.append((url, kw)); return R()
+    monkeypatch.setattr(O.requests, "post", fake_post)
+    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    cfg = {"model": "gpt-image-2", "quality": "low", "extra": {"moderation": "auto"}}
+    O.generate(Request("a", "cutout", "p", "1024x1536", True), cfg, [])
+    url, kw = calls[-1]
+    assert url.endswith("/images/generations") and kw["json"]["background"] == "transparent" and kw["json"]["moderation"] == "auto"
+    ref = tmp_path / "r.png"; Image.new("RGB", (8, 8)).save(ref)
+    O.generate(Request("b", "poses", "p", "1024x1536", True, ["ref/x"]), cfg, [ref, ref])
+    url, kw = calls[-1]
+    assert url.endswith("/images/edits") and [f[0] for f in kw["files"]] == ["image[]", "image[]"] and kw["data"]["model"] == "gpt-image-2"
