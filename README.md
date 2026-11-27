@@ -29,6 +29,18 @@ python -m pytest -q                                # 7 tests, uses stand-in imag
 Your OpenAI organization may need to be verified before the image models will answer (OpenAI dashboard →
 Settings → Organization).
 
+## Images made by hand in ChatGPT (no API key)
+
+You don't need the API. Make the images in ChatGPT from a prompt sheet, save each one under its file name
+(`ref_marek.png`, `corridor.png`, `marek_run_front_0.png`: the library name, plus `_N` for a pose), put them in
+`PROJECT/incoming/` and run:
+
+```sh
+cgen import examples/anatomy -s A          # files named like ref_marek.png, corridor.png, marek_run_front_0.png
+```
+
+Cut-outs that come back on a flat background are keyed automatically. Then `contact` and `render` as below.
+
 ## Make a section
 
 ```sh

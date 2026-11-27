@@ -113,3 +113,17 @@ def test_openai_request_shapes(monkeypatch, tmp_path):
     O.generate(Request("b", "poses", "p", "1024x1536", True, ["ref/x"]), cfg, [ref, ref])
     url, kw = calls[-1]
     assert url.endswith("/images/edits") and [f[0] for f in kw["files"]] == ["image[]", "image[]"] and kw["data"]["model"] == "gpt-image-2"
+
+
+def test_import_hand_made_images(proj_copy, tmp_path):
+    from cgen.assets import import_folder, file_name
+    proj = P.load(proj_copy)
+    store = Store(proj)
+    inc = tmp_path / "incoming"; inc.mkdir()
+    Image.new("RGB", (300, 200), (40, 40, 40)).save(inc / "corridor.png")
+    im = Image.new("RGB", (200, 300), (230, 230, 230)); im.paste((10, 10, 10), (80, 80, 120, 260)); im.save(inc / "marek_run_front_2.png")
+    reqs = all_requests(proj, ["A"])
+    done, missing = import_folder(store, reqs, inc, log=lambda *_: None)
+    assert set(done) == {"lib/corridor", "lib/marek_run_front/2"} and file_name("ref/marek") == "ref_marek"
+    cut = np.asarray(Image.open(store.path("lib/marek_run_front/2")))
+    assert cut[0, 0, 3] == 0                      # grey ground keyed out

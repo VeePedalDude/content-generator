@@ -7,6 +7,7 @@
     cgen contact PROJECT --section A        one frame per shot on one sheet
     cgen render  PROJECT --section A [--scale 0.5] [--workers 4] [--audio audio/A.wav]
     cgen prompts PROJECT --section A        write every prompt to out/prompts_A.md (to read, or paste into ChatGPT)
+    cgen import  PROJECT --section A [--from FOLDER]   take hand-made images (default PROJECT/incoming/) into the cache
 """
 from __future__ import annotations
 import argparse
@@ -32,7 +33,7 @@ def _dotenv(*dirs):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="cgen", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["check", "plan", "gen", "still", "contact", "render", "prompts"])
+    ap.add_argument("cmd", choices=["check", "plan", "gen", "import", "still", "contact", "render", "prompts"])
     ap.add_argument("project")
     ap.add_argument("--section", "-s", action="append")
     ap.add_argument("--shot", action="append")
@@ -45,6 +46,7 @@ def main(argv=None):
     ap.add_argument("--crf", type=int, default=20)
     ap.add_argument("--audio")
     ap.add_argument("--out")
+    ap.add_argument("--from", dest="src", help="import: folder of hand-made images named like ref_marek.png, corridor.png, marek_run_front_0.png")
     a = ap.parse_args(argv)
     root = Path(a.project).resolve()
     _dotenv(root, Path(__file__).resolve().parent.parent, Path.cwd())
@@ -85,6 +87,12 @@ def main(argv=None):
                     return 1
             for r in todo:
                 store.ensure(r, a.provider)
+        return 0
+
+    if a.cmd == "import":
+        from .assets import import_folder
+        allreq = ref_requests(proj) + all_requests(proj, secs, a.shot)
+        import_folder(store, allreq, a.src or root / "incoming")
         return 0
 
     if a.cmd == "prompts":

@@ -102,3 +102,31 @@ def ensure_alpha(im: Image.Image, chroma=False) -> Image.Image:
         rgb[..., 1] = np.where(g > m, m, g)
     out = np.dstack([rgb, new_a]).astype(np.uint8)
     return Image.fromarray(out, "RGBA")
+
+
+def file_name(key: str) -> str:
+    """The name a hand-made image goes by: lib/marek_run_front/2 -> marek_run_front_2, ref/marek -> ref_marek."""
+    k = key[4:] if key.startswith("lib/") else key
+    return k.replace("/", "_")
+
+
+def import_folder(store: "Store", reqs, folder, log=print):
+    """Take images made by hand (e.g. in ChatGPT) from a folder, named by file_name(), into the cache as if generated."""
+    folder = Path(folder)
+    have = {p.stem.lower(): p for p in folder.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")}
+    done, missing = [], []
+    for req in reqs:
+        src = have.get(file_name(req.key).lower())
+        if src is None:
+            missing.append(file_name(req.key)); continue
+        im = Image.open(src); im.load()
+        if req.kind in ("cutout", "poses"):
+            im = ensure_alpha(im, chroma=store.proj.image.get("cutout_mode") == "chroma")
+        p = store._file(req)
+        im.save(p)
+        store._record(req, p, cached=False)
+        with open(store.dir / "ledger.jsonl", "a") as f:
+            f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "key": req.key, "provider": "import", "from": src.name}) + "\n")
+        done.append(req.key)
+    log(f"imported {len(done)}, missing {len(missing)}" + (": " + ", ".join(missing) if missing else ""))
+    return done, missing
