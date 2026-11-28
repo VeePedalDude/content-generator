@@ -11,6 +11,7 @@ After the silence in D the film runs backwards: C′, then B′, then A′, each
 3. Paste one prompt at a time and wait for each image.
 4. Redo anything with readable text in it, or a grid instead of one picture (reply "one image only, full size").
 5. Save each image under its **file name** and send them all back in one zip. Partial sets are fine.
+6. Every prompt stands on its own. If a chat stops making images partway, start a fresh chat with the same uploads and setup message, and carry on from the next prompt.
 
 **The ones that matter most:**
 - `hall_anatomy.png`: it must keep the exact composition of your `turbine_hall.png`.
@@ -113,9 +114,9 @@ Reply "ready".
 | --- | --- |
 | `corridor_high.png` | One image, wide landscape 3:2, full bleed. The same corridor as the attached picture, seen from a camera position not used before: high up near the ceiling and off to the right, looking down along the corridor at a steep angle, the fluorescent tubes passing just below the viewer, the floor stretching away to the far end at the upper left. The corridor is empty. No people. |
 | `merged_run_0.png` | One image, tall portrait 2:3, on a plain flat light background. One runner seen from high above and to the side, full body, running away from the viewer toward the upper left. It is Marek, but the limbs on his far side are the Composite's: an iron strut leg, a mechanical arm, a piston showing through the coat, so his stride and its conflicting limbs read as one motion. His near side is cut in black woodcut; the far side is drawn in fine sepia engraved line. Pose: front foot striking the floor, back leg extended. |
-| `merged_run_1.png` | Same image, same scale and framing; change only the pose: weight on the front leg, knee bent, body at its lowest. |
-| `merged_run_2.png` | Same again; pose: back knee swinging through under the body. |
-| `merged_run_3.png` | Same again; pose: pushing off, both feet nearly off the floor, body highest. |
+| `merged_run_1.png` | One image, tall portrait 2:3, on a plain flat light background, the same runner, scale and framing as `merged_run_0` (attach it if this is a new chat). One runner seen from high above and to the side, full body, running away from the viewer toward the upper left: Marek, with the Composite's limbs on his far side (an iron strut leg, a mechanical arm, a piston showing through the coat). Near side cut in black woodcut, far side in fine sepia engraved line. Pose: weight on the front leg, knee bent, body at its lowest. |
+| `merged_run_2.png` | One image, tall portrait 2:3, on a plain flat light background, the same runner, scale and framing as `merged_run_0` (attach it if this is a new chat). One runner seen from high above and to the side, full body, running away from the viewer toward the upper left: Marek, with the Composite's limbs on his far side (an iron strut leg, a mechanical arm, a piston showing through the coat). Near side cut in black woodcut, far side in fine sepia engraved line. Pose: back knee swinging through under the body. |
+| `merged_run_3.png` | One image, tall portrait 2:3, on a plain flat light background, the same runner, scale and framing as `merged_run_0` (attach it if this is a new chat). One runner seen from high above and to the side, full body, running away from the viewer toward the upper left: Marek, with the Composite's limbs on his far side (an iron strut leg, a mechanical arm, a piston showing through the coat). Near side cut in black woodcut, far side in fine sepia engraved line. Pose: pushing off, both feet nearly off the floor, body highest. |
 
 ---
 
