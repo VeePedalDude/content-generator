@@ -14,11 +14,11 @@ shots:
     bars: [1, 5]
     style: woodcut
     note: Crane down onto the blocks in fog; three small figures running toward us, out of step.
-    camera: {y: [[0, -120], [1, 40]], zoom: [[0, 1.0], [1, 1.08]]}
+    camera: {zoom: [[0, 1.0], [1, 1.08]]}
     caption: {text: "SETTLEMENT 17 · POP. 3", from: "2", until: "4", style: typewriter, pos: [96, 1000]}
     fx: [{snow: {count: 300, speed: 40, size: 2.5, opacity: 0.7}}]
     layers:
-      - {id: blocks, lib: blocks_fog}
+      - {id: blocks, lib: blocks_fog, y: [[0, 160], [1, -40]]}     # crane down onto the path
       - {id: tomasz, lib: tomasz_run_front, x: 1180, y: [[0, 830], [1, 900]], height: [[0, 230], [1, 300]], cycle: {events: falls_t, per_step: 2}, puppet: [{bob: {events: falls_t, amp: 4}}]}
       - {id: irena,  lib: irena_run_front,  x: 960,  y: [[0, 860], [1, 940]], height: [[0, 240], [1, 320]], cycle: {events: falls_i, per_step: 2}, puppet: [{bob: {events: falls_i, amp: 4}}]}
       - {id: marek,  lib: marek_run_front,  x: 740,  y: [[0, 880], [1, 970]], height: [[0, 260], [1, 340]], cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 4}}]}
@@ -28,7 +28,7 @@ shots:
     style: woodcut
     note: Alongside them, in profile; the block slides past.
     layers:
-      - {id: wall, lib: block_side, fit: none, height: 1080, anchor: [0, 0], x: 0, y: 0, scroll: {x: 380}}
+      - {id: wall, lib: block_side, fit: none, height: 1080, anchor: [0, 0], x: 0, y: 0, scroll: {x: 380, mirror: true}}
       - {id: tomasz, lib: tomasz_run_side, x: 1380, y: 1000, height: 620, cycle: {events: falls_t, per_step: 4}, puppet: [{bob: {events: falls_t, amp: 8}}]}
       - {id: irena,  lib: irena_run_side,  x: 940,  y: 1010, height: 600, cycle: {events: falls_i, per_step: 4}, puppet: [{bob: {events: falls_i, amp: 8}}]}
       - {id: marek,  lib: marek_run_side,  x: 500,  y: 1020, height: 640, cycle: {events: falls, per_step: 4}, puppet: [{bob: {events: falls, amp: 8}}]}
@@ -55,7 +55,7 @@ shots:
     style: woodcut
     note: The landing. Every door opens on the same room, the same cup, still warm.
     layers:
-      - {id: landing, lib: landing_side, fit: none, height: 1080, anchor: [0, 0], x: 0, y: 0, scroll: {x: 300}}
+      - {id: landing, lib: landing_side, fit: none, height: 1080, anchor: [0, 0], x: 0, y: 0, scroll: {x: 260, mirror: true}}
 
   - id: B06
     bars: [17, 3]
@@ -80,7 +80,7 @@ shots:
     note: The photograph. The three of them, posed as a family.
     camera: {zoom: [[0, 1.0], [1, 1.1]]}
     layers:
-      - {id: photo, lib: photograph}
+      - {id: photo, lib: photograph, fit: contain, scale: 0.96}
 
   - id: B09
     bars: [26, 3]
@@ -129,13 +129,20 @@ shots:
 
   # ---------------------------------------------------------------- out the back
   - id: B14
-    bars: [41, 3]
+    bars: [41, 2]
     style: woodcut
-    note: Down the stairwell; something climbs. Louder, more of them.
-    camera: {rot: [[0, 0], [1, -25, linear]], zoom: [[0, 1.0], [1, 1.15]], shake: {events: falls, amp: 3}}
+    note: Down the stairwell; something climbs.
+    camera: {rot: [[0, 0], [1, -18, linear]], zoom: [[0, 1.0], [1, 1.12]], shake: {events: falls, amp: 3}}
     layers:
       - {id: well, lib: stairwell_down, overscan: 1.45}
-      - {id: shadows, lib: stair_shadows, x: 960, y: 540, height: [[0, 300], [1, 520]], anchor: [0.5, 0.5], opacity: 0.85, blend: multiply, rot: [[0, 0], [1, 60, linear]], puppet: [{jitter: {amp: 3}}]}
+
+  - id: B14b
+    bars: [43, 1]
+    style: woodcut
+    note: Their shadows, two flights below. Louder, more of them.
+    camera: {zoom: [[0, 1.0], [1, 1.1]], shake: {events: falls, amp: 6}}
+    layers:
+      - {id: shadows, lib: stair_shadows, y: [[0, 600], [1, 470]], puppet: [{jitter: {amp: 2}}]}
 
   - id: B15
     bars: [44, 4]
@@ -144,7 +151,7 @@ shots:
     camera: {shake: {events: falls, amp: 4}}
     fx: [{snow: {count: 350, speed: 60, size: 3}}]
     layers:
-      - {id: yard, lib: rail_yard, tunnel: {speed: -0.22, factor: 1.6, origin: [960, 540]}}
+      - {id: yard, lib: rail_yard, y: 782, tunnel: {speed: -0.22, factor: 1.6, origin: [1067, 420]}}
       - {id: tomasz, lib: tomasz_run_front, x: 1220, y: 900, height: 460, cycle: {events: falls_t, per_step: 2}, puppet: [{bob: {events: falls_t, amp: 9}}]}
       - {id: irena,  lib: irena_run_front,  x: 700,  y: 940, height: 500, cycle: {events: falls_i, per_step: 2}, puppet: [{bob: {events: falls_i, amp: 9}}]}
       - {id: marek,  lib: marek_run_front,  x: 960,  y: 1010, height: 600, cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 10}}]}
@@ -156,7 +163,7 @@ shots:
     camera: {zoom: [[0, 1.0], [1, 1.04]]}
     fx: [{snow: {count: 250, speed: 40, size: 2}}]
     layers:
-      - {id: valley, lib: valley}
+      - {id: valley, lib: valley, y: 310}
       - {id: tomasz, lib: tomasz_run_side, mirror: true, x: [[0, 130], [1, 1090, linear]], y: 900, height: 170, cycle: {events: falls, per_step: 4}}
       - {id: irena,  lib: irena_run_side,  mirror: true, x: [[0, 220], [1, 1180, linear]], y: 905, height: 160, cycle: {events: falls, per_step: 4}}
       - {id: marek,  lib: marek_run_side,  mirror: true, x: [[0, 310], [1, 1270, linear]], y: 910, height: 175, cycle: {events: falls, per_step: 4}}

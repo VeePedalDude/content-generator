@@ -303,11 +303,10 @@ stairwell_down:
     Looking straight down the same square spiral stairwell from the top floor: flights and iron railings winding down
     into darkness, a dim lit floor far below at the centre of the frame. No people.
 stair_shadows:
-  kind: cutout
+  kind: plate
   style: woodcut
   prompt: >
-    Three long, distorted human shadows climbing, cast on a flight of concrete stairs, seen from above: only the black
-    shadows, nothing else, as if cut from black paper.
+    Three long, distorted human shadows climbing a flight of concrete stairs, seen from above, an iron railing at one side.
 landing_side:
   kind: plate
   style: woodcut

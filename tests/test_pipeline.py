@@ -137,3 +137,19 @@ def test_key_background_keeps_light_inside_subject():
     im.paste((236, 228, 212), (50, 40, 70, 60))                        # a pale face INSIDE the coat, same tone as the paper
     a = np.asarray(key_background(im, trim=0, feather=0))[..., 3]
     assert a[5, 5] == 0 and a[50, 60] == 255 and a[100, 60] == 255     # ground gone, face and coat kept
+
+
+def test_mirrored_scroll_covers_the_frame(tmp_path):
+    """A portrait plate scrolled sideways must leave no gaps, at any time."""
+    import yaml
+    from cgen.compositor import SectionRenderer
+    d = tmp_path / "p"; (d / "shots").mkdir(parents=True)
+    Image.new("RGB", (300, 400), (200, 30, 30)).save(d / "wall.png")
+    (d / "film.yaml").write_text(yaml.safe_dump({"size": [640, 360], "sections": {"S": {"shots": "shots/S.yaml", "bars": 2}}}))
+    (d / "shots" / "S.yaml").write_text(yaml.safe_dump({"shots": [{"id": "S1", "bars": [1, 2], "layers": [
+        {"id": "w", "src": "wall.png", "fit": "none", "height": 360, "anchor": [0, 0], "x": 0, "y": 0, "scroll": {"x": 333, "mirror": True}}]}]}))
+    proj = P.load(d)
+    r = SectionRenderer(proj, "S", Store(proj))
+    for t in (0.0, 0.37, 1.9, 3.1):
+        f = r.frame(t)
+        assert f[..., 0].min() > 120, t           # red everywhere: no black gap at any column

@@ -264,15 +264,26 @@ class SectionRenderer:
                 Z = np.array([[z, 0, ox - z * ox], [0, z, oy - z * oy]])
                 copies.append((_then(Z, M), fr if j == -1 else 1.0 if j == 0 else 1 - fr))
         if L.get("scroll"):                                  # endless pan: tiled copies
-            o = L["scroll"]                                  # px/s the picture moves (x right, y down); it repeats seamlessly only if the image tiles
+            o = L["scroll"]                                  # px/s the picture moves (x right, y down)
             vx, vy = o.get("x", 0) * self.k, o.get("y", 0) * self.k
-            tw, th = w * scale, h * scale
-            ox, oy = (t * vx) % tw if vx else 0.0, (t * vy) % th if vy else 0.0
+            tw, th = w * scale - 1.0, h * scale - 1.0       # step a pixel short: copies overlap, no hairline seam
+            # mirror: every other copy flipped, so the joins always match even if the image doesn't tile
+            per_x, per_y = (2 * tw if o.get("mirror") and vx else tw), (2 * th if o.get("mirror") and vy else th)
+            ox, oy = (t * vx) % per_x if vx else 0.0, (t * vy) % per_y if vy else 0.0
+            nx = int(math.ceil(W / max(tw, 1))) + 2 if vx else 0
+            ny = int(math.ceil(H / max(th, 1))) + 2 if vy else 0
             copies = []
-            for j in (-1, 0, 1):
-                T = np.array([[1, 0, ox + j * tw * bool(vx)], [0, 1, oy + j * th * bool(vy)]], np.float64)
-                copies.append((_then(T, M), 1.0))
-
+            for i in range(-2, nx + 1) if vx else [0]:
+                for j in range(-2, ny + 1) if vy else [0]:
+                    Mi = M
+                    flip_x = o.get("mirror") and vx and (i % 2 != 0)
+                    flip_y = o.get("mirror") and vy and (j % 2 != 0)
+                    if flip_x or flip_y:                     # flip the copy about its own centre
+                        cxp, cyp = w / 2, h / 2
+                        F = np.array([[-1 if flip_x else 1, 0, (w if flip_x else 0)], [0, -1 if flip_y else 1, (h if flip_y else 0)]], np.float64)
+                        Mi = _then(M, F)
+                    T = np.array([[1, 0, ox + i * tw - (per_x if vx else 0)], [0, 1, oy + j * th - (per_y if vy else 0)]], np.float64)
+                    copies.append((_then(T, Mi), 1.0))
         for Mc, a in copies:
             if a <= 0.002:
                 continue

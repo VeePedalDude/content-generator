@@ -101,7 +101,7 @@ gen:
 | Key | |
 |---|---|
 | `tunnel: {speed: -0.32, factor: 2, origin: [960, 540]}` | endless dolly along a one-point-perspective plate: copies a factor apart, cross-faded. Speed > 0 flies in, < 0 backs away (a backward-tracking camera) |
-| `scroll: {x: 520}` | endless pan in px/s (the image should tile) |
+| `scroll: {x: 520, mirror: true}` | endless pan in px/s. Without `mirror` the image should tile; with it, every other copy is flipped so the joins always match |
 | `tick: {events: clock, steps: [6, 6, -6]}` | rotate by these degrees on successive events (a clock hand that goes forward two and back one) |
 | `reveal: [[0, 0], [0.4, 1]]`, `reveal_mode: passes` | show the image progressively: `scan`, `radial` or `passes` (engraved in bands) |
 | `flicker: {events, base, amount, decay}` | this layer's brightness pulses on events |
