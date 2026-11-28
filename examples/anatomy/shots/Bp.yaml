@@ -30,7 +30,7 @@ shots:
     camera: {zoom: [[0, 1.04], [1, 1.0]]}
     fx: [{snow: {count: 250, speed: 40, size: 2}}]
     layers:
-      - {id: valley, lib: valley, y: 310}
+      - {id: valley, lib: valley, depth: {x: [[0, 0.012], [1, -0.012]], zoom: [[0, 0.05], [1, 0]]}, y: 310}
       - {id: irena, lib: irena_run_side, x: [[0, 1180], [1, 220, linear]], y: 905, height: 160, cycle: {events: falls, per_step: 4}}
       - {id: marek, lib: marek_run_side, x: [[0, 1250], [1, 290, linear]], y: 910, height: 175, cycle: {events: falls, per_step: 4}}
 
@@ -129,7 +129,7 @@ shots:
     note: (mirrors B06) The dresser, pulling back.
     camera: {zoom: [[0, 1.18], [1, 1.0]], y: [[0, -30], [1, 0]]}
     layers:
-      - {id: dresser, lib: dresser}
+      - {id: dresser, lib: dresser, depth: {zoom: [[0, 0.07], [1, 0]]}}
 
   # ---------------------------------------------------------------- the stairwell (bars 40-47, mirrors B 9-16)
   - id: Bp14
@@ -175,6 +175,6 @@ shots:
     caption: {text: "SETTLEMENT 17 · POP. 1", from: "52", until: "54", style: typewriter, pos: [96, 1000]}
     fx: [{snow: {count: 300, speed: 40, size: 2.5, opacity: 0.7}}]
     layers:
-      - {id: blocks, lib: blocks_fog, y: [[0, -40], [1, 160]]}
+      - {id: blocks, lib: blocks_fog, depth: {x: [[0, 0.012], [1, -0.012]], zoom: [[0, 0.05], [1, 0]]}, y: [[0, -40], [1, 160]]}
       - {id: a, lib: marek_run_back, x: [[0, 860], [0.4, 960], [0.6, 960], [1, 880]], y: [[0, 970], [1, 860]], height: [[0, 340], [1, 230]], opacity: 0.85, cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 4}}]}
       - {id: b, lib: marek_run_back, mirror: true, x: [[0, 1060], [0.4, 960], [0.6, 960], [1, 1040]], y: [[0, 970], [1, 860]], height: [[0, 340], [1, 230]], opacity: 0.85, cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 4}}]}

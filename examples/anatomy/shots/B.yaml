@@ -18,7 +18,7 @@ shots:
     caption: {text: "SETTLEMENT 17 · POP. 3", from: "2", until: "4", style: typewriter, pos: [96, 1000]}
     fx: [{snow: {count: 300, speed: 40, size: 2.5, opacity: 0.7}}]
     layers:
-      - {id: blocks, lib: blocks_fog, y: [[0, 160], [1, -40]]}     # crane down onto the path
+      - {id: blocks, lib: blocks_fog, depth: {x: [[0, -0.012], [1, 0.012]], zoom: [[0, 0], [1, 0.05]]}, y: [[0, 160], [1, -40]]}     # crane down onto the path
       - {id: tomasz, lib: tomasz_run_front, x: 1180, y: [[0, 830], [1, 900]], height: [[0, 230], [1, 300]], cycle: {events: falls_t, per_step: 2}, puppet: [{bob: {events: falls_t, amp: 4}}]}
       - {id: irena,  lib: irena_run_front,  x: 960,  y: [[0, 860], [1, 940]], height: [[0, 240], [1, 320]], cycle: {events: falls_i, per_step: 2}, puppet: [{bob: {events: falls_i, amp: 4}}]}
       - {id: marek,  lib: marek_run_front,  x: 740,  y: [[0, 880], [1, 970]], height: [[0, 260], [1, 340]], cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 4}}]}
@@ -63,7 +63,7 @@ shots:
     note: The dresser of photographs. Slow push.
     camera: {zoom: [[0, 1.0], [1, 1.18]], y: [[0, 0], [1, -30]]}
     layers:
-      - {id: dresser, lib: dresser}
+      - {id: dresser, lib: dresser, depth: {zoom: [[0, 0], [1, 0.07]]}}
 
   - id: B07
     bars: [20, 3]
@@ -163,7 +163,7 @@ shots:
     camera: {zoom: [[0, 1.0], [1, 1.04]]}
     fx: [{snow: {count: 250, speed: 40, size: 2}}]
     layers:
-      - {id: valley, lib: valley, y: 310}
+      - {id: valley, lib: valley, depth: {x: [[0, -0.012], [1, 0.012]], zoom: [[0, 0], [1, 0.05]]}, y: 310}
       - {id: tomasz, lib: tomasz_run_side, mirror: true, x: [[0, 130], [1, 1090, linear]], y: 900, height: 170, cycle: {events: falls, per_step: 4}}
       - {id: irena,  lib: irena_run_side,  mirror: true, x: [[0, 220], [1, 1180, linear]], y: 905, height: 160, cycle: {events: falls, per_step: 4}}
       - {id: marek,  lib: marek_run_side,  mirror: true, x: [[0, 310], [1, 1270, linear]], y: 910, height: 175, cycle: {events: falls, per_step: 4}}

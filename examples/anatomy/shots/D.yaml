@@ -33,7 +33,7 @@ shots:
     note: Running down the flight, away from us. Every step is correct.
     camera: {zoom: [[0, 1.0], [1, 1.12]], shake: {events: falls, amp: 4}}
     layers:
-      - {id: stair, lib: stair_down}
+      - {id: stair, lib: stair_down, depth: {zoom: [[0, 0], [1, 0.07]]}}
       - {id: three, lib: three_back, x: 960, y: [[0, 1200], [1, 820]], height: [[0, 640], [1, 300]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 5}}]}
 
   - id: D03
@@ -42,7 +42,7 @@ shots:
     note: From above. Four minutes down, and this is the top of the stair.
     camera: {zoom: [[0, 1.1], [1, 1.0]]}
     layers:
-      - {id: three, lib: three_top, fit: cover, x: [[0, 900], [1, 1020]], puppet: [{bob: {events: falls, amp: 4}}]}
+      - {id: three, src: incoming/three_top.png, fit: cover, x: [[0, 900], [1, 1020]], puppet: [{bob: {events: falls, amp: 4}}]}
 
   # ---------------------------------------------------------------- two sides (bars 13-24)
   - id: D04
@@ -96,7 +96,7 @@ shots:
     note: The others run on. He is a small still figure on the wall.
     camera: {zoom: [[0, 1.0], [1, 1.08]]}
     layers:
-      - {id: chamber, lib: chamber_wide}
+      - {id: chamber, lib: chamber_wide, depth: {x: [[0, -0.012], [1, 0.012]], zoom: [[0, 0], [1, 0.05]]}}
       - {id: tomasz, lib: tomasz_run_side, x: 620, y: 700, height: 180, keys: [["1", 0]]}
       - {id: marek, lib: marek_run_side, x: [[0, 760], [1, 1500, linear]], y: 760, height: 200, cycle: {events: falls, per_step: 4}, puppet: [{bob: {events: falls, amp: 3}}]}
       - {id: irena, lib: irena_run_side, x: [[0, 700], [1, 1420, linear]], y: 760, height: 190, cycle: {events: falls_i, per_step: 4}, puppet: [{bob: {events: falls_i, amp: 3}}]}
@@ -203,7 +203,7 @@ shots:
     note: "(mirrors D09) The wide again, the other way: all three running, Tomasz last."
     camera: {zoom: [[0, 1.08], [1, 1.0]]}
     layers:
-      - {id: chamber, lib: chamber_wide, mirror: true}
+      - {id: chamber, lib: chamber_wide, depth: {x: [[0, 0.012], [1, -0.012]], zoom: [[0, 0.05], [1, 0]]}, mirror: true}
       - {id: marek, lib: marek_run_side, mirror: true, x: [[0, 1300], [1, 560, linear]], y: 760, height: 200, cycle: {events: falls, per_step: 4}, puppet: [{bob: {events: falls, amp: 3}}]}
       - {id: irena, lib: irena_run_side, mirror: true, x: [[0, 1360], [1, 620, linear]], y: 760, height: 190, cycle: {events: falls_i, per_step: 4}, puppet: [{bob: {events: falls_i, amp: 3}}]}
       - {id: tomasz, lib: tomasz_run_side, mirror: true, x: [[0, 1460], [1, 720, linear]], y: 760, height: 200, cycle: {events: falls_t, per_step: 4}, puppet: [{bob: {events: falls_t, amp: 3}}]}
@@ -260,7 +260,7 @@ shots:
     note: (mirrors D03) From above, crossing the other way. Going up.
     camera: {zoom: [[0, 1.0], [1, 1.1]]}
     layers:
-      - {id: three, lib: three_top, fit: cover, mirror: true, x: [[0, 1020], [1, 900]], puppet: [{bob: {events: falls, amp: 4}}]}
+      - {id: three, src: incoming/three_top.png, fit: cover, mirror: true, x: [[0, 1020], [1, 900]], puppet: [{bob: {events: falls, amp: 4}}]}
 
   - id: D28
     bars: [77, 3]
@@ -268,7 +268,7 @@ shots:
     note: "(mirrors D02) The same flight, run backwards: they come back up it toward us."
     camera: {zoom: [[0, 1.12], [1, 1.0]], shake: {events: falls, amp: 4}}
     layers:
-      - {id: stair, lib: stair_down}
+      - {id: stair, lib: stair_down, depth: {zoom: [[0, 0.07], [1, 0]]}}
       - {id: three, lib: three_back, x: 960, y: [[0, 820], [1, 1200]], height: [[0, 300], [1, 640]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 5}}]}
 
   - id: D29

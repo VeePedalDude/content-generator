@@ -30,7 +30,7 @@ shots:
     camera: {zoom: [[0, 1.05], [1, 1.0]]}
     fx: [{snow: {count: 500, speed: 70, size: 3}}]
     layers:
-      - {id: blocks, lib: block17}
+      - {id: blocks, lib: block17, depth: {x: [[0, 0.012], [1, -0.012]], zoom: [[0, 0.05], [1, 0]]}}
       - {id: marek, lib: marek_run_front, x: [[0, 1010], [1, 960]], y: [[0, 760], [1, 1020]], height: [[0, 190], [1, 560]], cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 6}}]}
 
   - id: Ap03
@@ -87,7 +87,7 @@ shots:
     camera: {zoom: [[0, 1.4], [1, 1.05]], y: [[0, -180], [1, -50]], shake: {events: falls, amp: 4}}
     fx: [{flicker: {events: tubes, base: 0.88, amount: 0.18}}]
     layers:
-      - {id: end, lib: corridor_end}
+      - {id: end, lib: corridor_end, depth: {zoom: [[0, 0.07], [1, 0]]}}
 
   - id: Ap09
     bars: [19, 3]
@@ -107,7 +107,7 @@ shots:
     camera: {zoom: [[0, 1.0], [1, 1.04]], shake: {events: falls, amp: 2}}
     fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
     layers:
-      - {id: corridor, lib: corridor_high}
+      - {id: corridor, lib: corridor_high, depth: {x: [[0, 0.01], [1, -0.01]], zoom: [[0, 0], [1, 0.04]]}}
       - {id: runner, lib: merged_run, x: [[0, 800], [1, 560, linear]], y: [[0, 1180], [1, 900, linear]], height: [[0, 950], [1, 520, linear]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 8}}, {squash: {events: pistons, amp: 0.015}}]}
 
   - id: Ap11
@@ -117,7 +117,7 @@ shots:
     camera: {zoom: [[0, 1.04], [1, 1.08]], shake: {events: falls, amp: 2}}
     fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
     layers:
-      - {id: corridor, lib: corridor_high}
+      - {id: corridor, lib: corridor_high, depth: {x: [[0, -0.01], [1, 0.0]], zoom: [[0, 0.04], [1, 0.07]]}}
       - {id: runner, lib: merged_run, x: [[0, 560], [1, 330, linear]], y: [[0, 900], [1, 620, linear]], height: [[0, 520], [1, 300, linear]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 6}}, {squash: {events: pistons, amp: 0.015}}]}
 
   - id: Ap12
@@ -127,7 +127,7 @@ shots:
     camera: {zoom: [[0, 1.08], [1, 1.0]]}
     fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
     layers:
-      - {id: corridor, lib: corridor_high}
+      - {id: corridor, lib: corridor_high, depth: {x: [[0, 0.0], [1, 0.012]], zoom: [[0, 0.07], [1, 0.0]]}}
       - {id: runner, lib: merged_run, x: [[0, 330], [1, 120, linear]], y: [[0, 620], [1, 300, linear]], height: [[0, 300], [1, 70, linear]], opacity: [[0, 1.0], [0.7, 1.0], [1, 0.0]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 4}}]}
 
   # ---------------------------------------------------------------- the hand (bars 36-41, mirrors A 15-20)
@@ -186,7 +186,7 @@ shots:
     camera: {zoom: [[0, 1.3], [1, 1.0]], y: [[0, -150], [1, -40]], shake: {events: falls, amp: 4}}
     fx: [{flicker: {events: tubes, base: 0.88, amount: 0.18}}]
     layers:
-      - {id: end, lib: corridor_end}
+      - {id: end, lib: corridor_end, depth: {zoom: [[0, 0.07], [1, 0]]}}
 
   # ---------------------------------------------------------------- the opening frame (bars 48-55, mirrors A 1-8)
   - id: Ap19

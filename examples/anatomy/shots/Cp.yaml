@@ -56,7 +56,7 @@ shots:
     note: (mirrors C14) Across the grating, away from the hatch.
     camera: {zoom: [[0, 1.15], [1, 1.0]], shake: {events: falls, amp: 6}}
     layers:
-      - {id: three, lib: three_top, fit: cover, mirror: true, puppet: [{bob: {events: falls, amp: 6}}]}
+      - {id: three, src: incoming/three_top.png, fit: cover, mirror: true, puppet: [{bob: {events: falls, amp: 6}}]}
 
   # ---------------------------------------------------------------- inside it (bars 14-27, mirrors C 29-42)
   - id: Cp05
@@ -107,7 +107,7 @@ shots:
     note: (mirrors C08) The chamber, empty. Nothing comes back.
     camera: {zoom: [[0, 1.12], [1, 1.0]]}
     layers:
-      - {id: chamber, lib: chamber_inside}
+      - {id: chamber, lib: chamber_inside, depth: {zoom: [[0, 0.07], [1, 0]]}}
 
   - id: Cp11
     bars: [33, 1]
@@ -132,7 +132,7 @@ shots:
     note: (mirrors C06) The generator, drawn as a heart. Still; then the first revolution, on the next downbeat.
     camera: {zoom: [[0, 1.0], [1, 1.04]]}
     layers:
-      - {id: heart, lib: turbine_heart, puppet: [{squash: {events: first_rev, amp: 0.04, decay: 5}}]}
+      - {id: heart, lib: turbine_heart, depth: {zoom: [[0, 0], [1, 0.07]]}, puppet: [{squash: {events: first_rev, amp: 0.04, decay: 5}}]}
 
   - id: Cp13
     bars: [38, 4]
@@ -191,5 +191,5 @@ shots:
     caption: {text: "HYDROELECTRIC STATION No. 4", from: "53", until: "55", style: plate, pos: [96, 1000]}
     fx: [{flicker: {events: heart, base: 0.9, amount: 0.12, decay: 6}}]
     layers:
-      - {id: hall, lib: hall_anatomy}
+      - {id: hall, lib: hall_anatomy, depth: {x: [[0, 0.012], [1, -0.012]], zoom: [[0, 0.05], [1, 0]]}}
       - {id: three, lib: three_back, x: 960, y: [[0, 760], [1, 1180]], height: [[0, 220], [1, 620]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 5}}]}

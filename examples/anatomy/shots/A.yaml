@@ -67,7 +67,7 @@ shots:
     camera: {zoom: [[0, 1.0], [1, 1.3]], y: [[0, -40], [1, -150]], shake: {events: falls, amp: 4}}
     fx: [{flicker: {events: tubes, base: 0.88, amount: 0.18}}]
     layers:
-      - {id: end, lib: corridor_end}
+      - {id: end, lib: corridor_end, depth: {zoom: [[0, 0], [1, 0.07]]}}
 
   - id: A05
     bars: [11, 2]
@@ -221,7 +221,7 @@ shots:
     camera: {zoom: [[0, 1.05], [1, 1.4]], y: [[0, -50], [1, -180]], shake: {events: falls, amp: 4}}
     fx: [{flicker: {events: tubes, base: 0.88, amount: 0.18}}]
     layers:
-      - {id: end, lib: corridor_end}
+      - {id: end, lib: corridor_end, depth: {zoom: [[0, 0], [1, 0.07]]}}
 
   - id: A17
     bars: [41, 2]
@@ -275,7 +275,7 @@ shots:
     camera: {zoom: [[0, 1.0], [1, 1.05]]}
     fx: [{snow: {count: 500, speed: 70, size: 3}}]
     layers:
-      - {id: blocks, lib: block17}
+      - {id: blocks, lib: block17, depth: {x: [[0, -0.012], [1, 0.012]], zoom: [[0, 0], [1, 0.05]]}}
       - {id: marek, lib: marek_run_back, x: [[0, 960], [1, 1010]], y: [[0, 1020], [1, 760]], height: [[0, 560], [1, 190]], cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 6}}]}
 
   - id: A23

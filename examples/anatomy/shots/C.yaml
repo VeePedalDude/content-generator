@@ -28,7 +28,7 @@ shots:
     caption: {text: "HYDROELECTRIC STATION No. 4", from: "1", until: "3", style: typewriter, pos: [96, 1000]}
     fx: [{flicker: {events: heart, base: 0.9, amount: 0.12, decay: 6}}]
     layers:
-      - {id: hall, lib: turbine_hall}
+      - {id: hall, lib: turbine_hall, depth: {x: [[0, -0.012], [1, 0.012]], zoom: [[0, 0], [1, 0.05]]}}
       - {id: three, lib: three_back, x: 960, y: [[0, 1180], [1, 760]], height: [[0, 620], [1, 220]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 5}}]}
 
   - id: C02
@@ -93,7 +93,7 @@ shots:
     note: Inside the chamber. Empty. His voice, from in here.
     camera: {zoom: [[0, 1.0], [1, 1.12]]}
     layers:
-      - {id: chamber, lib: chamber_inside}
+      - {id: chamber, lib: chamber_inside, depth: {zoom: [[0, 0], [1, 0.07]]}}
 
   - id: C09
     bars: [27, 2]
