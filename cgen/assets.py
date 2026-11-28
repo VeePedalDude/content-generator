@@ -123,7 +123,7 @@ def key_background(im: Image.Image, trim: int = 3, tol: float = 38.0, feather: f
     bg = np.isin(lab, list(edge)) & (near > 0)
     if holes:                                   # objects with openings (a spoked wheel): enclosed ground goes too
         sizes = np.bincount(lab.ravel())
-        big = [i for i in range(1, n) if sizes[i] > 0.002 * h * w]
+        big = [i for i in range(1, n) if sizes[i] > 0.0003 * h * w]
         bg |= np.isin(lab, big) & (near > 0)
     alpha = (~bg).astype(np.float32)
     alpha = cv2.morphologyEx(alpha, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))       # drop specks of paper grain

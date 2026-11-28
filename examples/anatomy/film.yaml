@@ -30,6 +30,6 @@ sections:
   B: {shots: shots/B.yaml, bars: 55, audio: audio/B.wav}
   C: {shots: shots/C.yaml, bars: 55, audio: audio/C.wav}
   D: {shots: shots/D.yaml, bars: 85, audio: audio/D.wav}   # bar 43: 2.0 s of digital silence
-  Cp: {shots: shots/Cp.yaml, bars: 55}          # C′; audio/Cp.wav (M05 + voices) still to make
-  Bp: {shots: shots/Bp.yaml, bars: 55}          # B′; audio/Bp.wav (M06 + voices) still to make
-  Ap: {shots: shots/Ap.yaml, bars: 55}          # A′; audio/Ap.wav (M07 + voices) still to make. Its last frame cuts to A's first
+  Cp: {shots: shots/Cp.yaml, bars: 55, audio: audio/Cp.wav}   # C′, M05 = M03 retrograde, machine sounds swapped for body sounds
+  Bp: {shots: shots/Bp.yaml, bars: 55, audio: audio/Bp.wav}   # B′, M06 = M02 retrograde, three voices in unison, one rhythm
+  Ap: {shots: shots/Ap.yaml, bars: 55, audio: audio/Ap.wav}   # A′, M07 = M01 retrograde. Its last frame cuts to A's first

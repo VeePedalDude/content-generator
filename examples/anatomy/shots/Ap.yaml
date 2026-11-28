@@ -103,32 +103,32 @@ shots:
   - id: Ap10
     bars: [22, 4]
     style: woodcut
-    note: (mirrors A10-A14) The one new camera position in the film. High and to the side. One runner, seen from two sides.
-    camera: {zoom: [[0, 1.0], [1, 1.06]], shake: {events: falls, amp: 3}}
+    note: (mirrors A10-A11) The one new camera position in the film, high and to the side. One runner, seen from two sides, going away from us.
+    camera: {zoom: [[0, 1.0], [1, 1.04]], shake: {events: falls, amp: 2}}
     fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
     layers:
-      - {id: corridor, lib: corridor_high, tunnel: {speed: -0.18, factor: 1.6, origin: [1340, 260]}}
-      - {id: runner, lib: merged_run, x: 860, y: 900, height: 560, cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 8}}, {squash: {events: pistons, amp: 0.015}}]}
+      - {id: corridor, lib: corridor_high}
+      - {id: runner, lib: merged_run, x: [[0, 800], [1, 560, linear]], y: [[0, 1180], [1, 900, linear]], height: [[0, 950], [1, 520, linear]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 8}}, {squash: {events: pistons, amp: 0.015}}]}
 
   - id: Ap11
     bars: [26, 4]
     style: woodcut
-    note: (mirrors A12) The same angle, closer. The corridor behind is empty. There were never any silhouettes.
-    camera: {zoom: [[0, 1.25], [1, 1.4]], x: [[0, -120], [1, -160]], y: [[0, 80], [1, 110]], shake: {events: falls, amp: 4}}
+    note: (mirrors A12-A13) The same angle. The corridor behind him is empty. There were never any silhouettes.
+    camera: {zoom: [[0, 1.04], [1, 1.08]], shake: {events: falls, amp: 2}}
     fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
     layers:
-      - {id: corridor, lib: corridor_high, tunnel: {speed: -0.18, factor: 1.6, origin: [1340, 260]}}
-      - {id: runner, lib: merged_run, x: 860, y: 900, height: 560, cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 8}}, {squash: {events: pistons, amp: 0.015}}]}
+      - {id: corridor, lib: corridor_high}
+      - {id: runner, lib: merged_run, x: [[0, 560], [1, 330, linear]], y: [[0, 900], [1, 620, linear]], height: [[0, 520], [1, 300, linear]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 6}}, {squash: {events: pistons, amp: 0.015}}]}
 
   - id: Ap12
     bars: [30, 6]
     style: woodcut
-    note: (mirrors A10-A11) Pull back up to the wide; the runner carries on beneath us.
-    camera: {zoom: [[0, 1.4], [1, 1.0, inout]], x: [[0, -160], [1, 0]], y: [[0, 110], [1, 0]], shake: {events: falls, amp: 3}}
+    note: (mirrors A14) He runs on into the far end until there is no telling him from the corridor.
+    camera: {zoom: [[0, 1.08], [1, 1.0]]}
     fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
     layers:
-      - {id: corridor, lib: corridor_high, tunnel: {speed: -0.18, factor: 1.6, origin: [1340, 260]}}
-      - {id: runner, lib: merged_run, x: 860, y: 900, height: 560, cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 8}}, {squash: {events: pistons, amp: 0.015}}]}
+      - {id: corridor, lib: corridor_high}
+      - {id: runner, lib: merged_run, x: [[0, 330], [1, 120, linear]], y: [[0, 620], [1, 300, linear]], height: [[0, 300], [1, 70, linear]], opacity: [[0, 1.0], [0.7, 1.0], [1, 0.0]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 4}}]}
 
   # ---------------------------------------------------------------- the hand (bars 36-41, mirrors A 15-20)
   - id: Ap13

@@ -661,6 +661,7 @@ corridor_high:
 merged_run:
   kind: poses
   style: woodcut
+  key_holes: true
   characters: [marek, composite]
   prompt: >
     One runner seen from high above and to the side, full body, running away along a corridor floor: it is Marek, but

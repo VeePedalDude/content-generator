@@ -102,7 +102,7 @@ def _requests(proj, g, base, style) -> list[Request]:
             if chroma:
                 text += CHROMA
             prev = [f"{base}/0"] if i > 0 and g.get("chain", True) else []   # pose 1 is the model for the rest
-            out.append(Request(f"{base}/{i}", "poses", text, size, not chroma, refs + prev, variant))
+            out.append(Request(f"{base}/{i}", "poses", text, size, not chroma, refs + prev, variant, bool(g.get("key_holes"))))
         return out
     text = compose(proj, style, kind, g["prompt"], chars, g.get("extra", ""))
     if kind == "cutout" and chroma:

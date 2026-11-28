@@ -93,7 +93,8 @@ shots:
     note: (mirrors B10) The workshop. Pieces arriving from different directions, agreeing to be one direction.
     camera: {zoom: [[0, 1.05], [1, 1.12]]}
     layers:
-      - {id: shop, lib: workshop_forming, puppet: [{squash: {events: pistons, amp: 0.012}}, {warp: {amp: 2, freq: 1.0, speed: 0.4}}]}
+      - {id: shop_bg, lib: workshop_forming, blur: 40, opacity: 0.55}
+      - {id: shop, lib: workshop_forming, fit: contain, puppet: [{squash: {events: pistons, amp: 0.012}}, {warp: {amp: 2, freq: 1.0, speed: 0.4}}]}
 
   # ---------------------------------------------------------------- the photograph (bars 28-39, mirrors B 17-28)
   - id: Bp10
