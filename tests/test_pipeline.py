@@ -186,3 +186,21 @@ def test_key_holes_clears_enclosed_ground():
     a0 = np.asarray(key_background(im, trim=0, feather=0))[..., 3]
     a1 = np.asarray(key_background(im, trim=0, feather=0, holes=True))[..., 3]
     assert a0[50, 30] == 255 and a1[50, 30] == 0 and a1[50, 50] == 255     # gap between spokes: kept by default, cleared with holes
+
+
+def test_hold_locks_every_frame(tmp_path):
+    import yaml
+    from cgen.compositor import SectionRenderer
+    d = tmp_path / "p"; (d / "shots").mkdir(parents=True)
+    Image.new("RGB", (64, 64), (120, 120, 120)).save(d / "grey.png")
+    (d / "styles.yaml").write_text(yaml.safe_dump({"s": {"prompt": "x", "grade": {"grain": 0.2, "misreg": 4}}}))
+    (d / "film.yaml").write_text(yaml.safe_dump({"size": [160, 90], "sections": {"S": {"shots": "shots/S.yaml", "bars": 2}}}))
+    (d / "shots" / "S.yaml").write_text(yaml.safe_dump({"shots": [
+        {"id": "S1", "bars": [1, 1], "style": "s", "layers": [{"id": "a", "src": "grey.png", "fit": "cover"}]},
+        {"id": "S2", "bars": [2, 1], "style": "s", "hold": True, "camera": {"zoom": [[0, 1.0], [1, 2.0]]},
+         "layers": [{"id": "a", "src": "grey.png", "fit": "cover"}]}]}))
+    proj = P.load(d)
+    r = SectionRenderer(proj, "S", Store(proj))
+    g = proj.grid
+    assert not np.array_equal(r.frame(g.t("1:2")), r.frame(g.t("1:9")))          # grain moves in an ordinary shot
+    assert np.array_equal(r.frame(g.t("2:0")), r.frame(g.t("2:12")))             # a held shot is one frame, grain and all

@@ -10,6 +10,7 @@ shots:
     bars: [1, 4]        # starts at bar 1, lasts 4 bars. Shots must butt together exactly.
     style: woodcut      # a key of styles.yaml: sets the generation prompt AND the grade
     note: free text for people
+    hold: true          # optional: a locked frame. Every frame of the shot is the same frame, grain included
     camera: {...}
     fx: [...]
     caption: {...}

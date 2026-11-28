@@ -141,6 +141,8 @@ class SectionRenderer:
 
     def frame(self, t: float) -> np.ndarray:
         shot = self.shot_at(t)
+        if shot.raw.get("hold"):                            # a locked frame: every frame is the same frame (grain included)
+            t = min(shot.t0 + 2.0 / self.g.fps, (shot.t0 + shot.t1) / 2)
         W, H = self.W, self.H
         u = (t - shot.t0) / (shot.t1 - shot.t0)
         cam = shot.camera
