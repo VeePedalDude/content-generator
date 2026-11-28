@@ -49,7 +49,12 @@ falls_i: {downbeats: [1, 55], shift: "0:1"} # an eighth later
 relays:  {every: [15, 20, [0, 3, 6, 8, 11, 12]]}   # bars 15-20 at these eighths
 hit:     {at: ["49:0"]}
 revs:    {list: [0.0, 0.5, 1.1, 1.9]}       # explicit seconds (e.g. copied from the score)
+steps:                                      # a list of specs is their union, each with its own shift
+  - {every: [1, 42, [0, 3, 6, 8, 11]], shift: "0:1"}
+  - {every: [44, 85, [0, 2, 5, 7, 10]], shift: "0:-1"}   # the retrograde half: 2+3+2+3+3, an eighth early
 ```
+
+Sections can define their own `events:` at the top of their shot file; those override film.yaml's.
 
 Built in: `downbeats` (every group downbeat) and `bars` (every bar line).
 

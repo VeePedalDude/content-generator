@@ -4,6 +4,17 @@
 # where the two sides look at each other again, the framing is flipped: each side's view has turned.
 
 events:
+  # the film's centre flips the meter: 3+3+2+3+2 before bar 43, 2+3+2+3+3 after (M04's second half is its first in retrograde,
+  # so Irena's steps come an eighth EARLY there; Tomasz's are re-orchestrated an eighth late, bars 52-61)
+  falls:
+    - {every: [1, 42, [0, 3, 6, 8, 11]]}
+    - {every: [44, 85, [0, 2, 5, 7, 10]]}
+  falls_i:
+    - {every: [1, 42, [0, 3, 6, 8, 11]], shift: "0:1"}
+    - {every: [44, 85, [0, 2, 5, 7, 10]], shift: "0:-1"}
+  falls_t:
+    - {every: [1, 42, [0, 3, 6, 8, 11]], shift: "0:2"}
+    - {every: [52, 61, [0, 2, 5, 7, 10]], shift: "0:1"}
   breath:  {every: [25, 27, [0, 6]]}       # Tomasz stopped, chest heaving
 
 shots:

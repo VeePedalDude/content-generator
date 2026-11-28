@@ -1,0 +1,195 @@
+# Section C′ — "The Anatomy" (bars 251-305 of the film; local bars 1-55, 1:59.2). M05 = M03 in retrograde,
+# its machine sounds swapped for body sounds. C run backwards, shot for shot: up out of the floor hatch, the
+# Composite whole again with the three running in its pipes, Tomasz at the chamber hatch, the turbine spinning UP
+# as Irena straightens, and Marek back at the panel. The building has become a body.
+# After the film's centre the meter is 2+3+2+3+3: every event list here uses the mirrored group downbeats.
+
+events:
+  falls:   {every: [1, 55, [0, 2, 5, 7, 10]]}
+  falls_i: {every: [1, 55, [0, 2, 5, 7, 10]], shift: "0:1"}
+  heart:   {every: [38, 55, [0, 2, 5, 7, 10]]}
+  breath:  {every: [1, 4, [0, 7]]}
+  pistons: {every: [14, 27, [0, 7]]}
+  cut:     {every: [14, 17, [0, 2, 5, 7, 10]]}
+  # the turbine coming up: C's winding-down revolutions in retrograde (seconds), then one per group at speed
+  revs_up:
+    list: [80.1667, 82.9887, 85.3435, 87.3392, 89.0304, 90.4636, 91.6782, 92.7075, 93.5798, 94.3191, 94.9455, 95.4764, 95.9264, 96.3077, 96.6308, 96.9046, 97.1367, 97.3334]
+    every: [46, 55, [0, 2, 5, 7, 10]]
+  first_rev: {at: ["38:0"]}
+  valve4: {every: [46, 48, [2]]}         # right to left now, closing
+  valve3: {every: [46, 48, [5]]}
+  valve2: {every: [46, 48, [7]]}
+  valve1: {every: [46, 48, [10]]}
+  valve0: {every: [47, 49, [0]]}
+
+shots:
+  # ---------------------------------------------------------------- up (bars 1-13, mirrors C 43-55)
+  - id: Cp01
+    bars: [1, 4]
+    style: woodcut
+    note: (mirrors C16) One rhythm, two presses, sides turned. The piston on the left, his breath on the right.
+    fx: [{glow: {events: breath, amount: 0.12, decay: 5, color: "#D9A441"}}]
+    layers:
+      - {id: paper, lib: eng_corridor, clip: [0, 0, 950, 1080], opacity: 0.55}
+      - {id: cyl, lib: piston_cylinder, x: 480, y: 1010, height: 900, clip: [0, 0, 950, 1080], puppet: [{squash: {events: breath, amp: 0.06, decay: 4}}, {bob: {events: breath, amp: 20}}]}
+      - {id: marek, lib: marek_mcu, mirror: true, x: 1440, y: 1100, height: 1000, clip: [970, 0, 1920, 1080], cycle: {events: breath, per_step: 1}, puppet: [{breathe: {events: breath, amp: 0.02, decay: 3}}]}
+
+  - id: Cp02
+    bars: [5, 6]
+    style: woodcut_green
+    note: (mirrors C15) Up the iron spiral, turning the other way.
+    camera: {rot: [[0, -120], [1, 0, linear]], zoom: [[0, 1.3], [1, 1.0]]}
+    layers:
+      - {id: spiral, lib: iron_spiral, overscan: 1.45}
+
+  - id: Cp03
+    bars: [11, 1]
+    style: woodcut_green
+    note: (mirrors C14b) The floor hatch, from above; they climb out.
+    camera: {zoom: [[0, 1.35], [1, 1.0, out]]}
+    layers:
+      - {id: floor, lib: floor_hatch}
+
+  - id: Cp04
+    bars: [12, 2]
+    style: woodcut_green
+    note: (mirrors C14) Across the grating, away from the hatch.
+    camera: {zoom: [[0, 1.15], [1, 1.0]], shake: {events: falls, amp: 6}}
+    layers:
+      - {id: three, lib: three_top, fit: cover, mirror: true, puppet: [{bob: {events: falls, amp: 6}}]}
+
+  # ---------------------------------------------------------------- inside it (bars 14-27, mirrors C 29-42)
+  - id: Cp05
+    bars: [14, 4]
+    style: engraving
+    note: (mirrors C13) A cut on every group downbeat, between the Composite whole and the three running in its pipes.
+    camera: {shake: {events: cut, amp: 4, decay: 10}}
+    layers:
+      - {id: body, lib: composite_cutaway, on_events: {events: cut, parity: 0}, puppet: [{squash: {events: pistons, amp: 0.01}}]}
+      - {id: pipe, lib: pipe_runners, on_events: {events: cut, parity: 1}, scale: 1.1, puppet: [{bob: {events: falls, amp: 3}}]}
+
+  - id: Cp06
+    bars: [18, 3]
+    style: engraving
+    note: (mirrors C12) In the pipe with them, running.
+    camera: {x: [[0, -80], [1, 80, linear]], zoom: [[0, 1.25], [1, 1.1]], shake: {events: falls, amp: 4, decay: 9}}
+    layers:
+      - {id: pipe, lib: pipe_runners, puppet: [{bob: {events: falls, amp: 4}}, {warp: {amp: 3, freq: 1.0, speed: 0.6}}]}
+
+  - id: Cp07
+    bars: [21, 3]
+    style: engraving
+    note: (mirrors C11) The cutaway. They are inside me now.
+    camera: {zoom: [[0, 1.0], [1, 1.15]]}
+    layers:
+      - {id: body, lib: composite_cutaway, puppet: [{squash: {events: pistons, amp: 0.012}}]}
+
+  - id: Cp08
+    bars: [24, 4]
+    style: engraving
+    note: (mirrors C10) The exploded drawing erases itself, pass by pass. It has stopped losing parts.
+    camera: {zoom: [[0, 1.1], [1, 0.95]]}
+    layers:
+      - {id: plate, lib: composite_exploded, reveal: [[0.65, 1.0], [1, 0.0, linear]], reveal_mode: passes, puppet: [{squash: {events: pistons, amp: 0.012}}]}
+
+  # ---------------------------------------------------------------- the empty chamber (bars 28-35, mirrors C 21-28)
+  - id: Cp09
+    bars: [28, 2]
+    style: woodcut
+    note: "(mirrors C09) Tomasz, at the hatch, aloud: Keep moving. Keep moving."
+    layers:
+      - {id: bg, lib: chamber_inside, blur: 12, opacity: 0.7}
+      - {id: tomasz, lib: tomasz_listen, mirror: true, x: 960, y: 1120, height: 1100, puppet: [{breathe: {rate: 0.25, amp: 0.008}}]}
+
+  - id: Cp10
+    bars: [30, 3]
+    style: woodcut
+    note: (mirrors C08) The chamber, empty. Nothing comes back.
+    camera: {zoom: [[0, 1.12], [1, 1.0]]}
+    layers:
+      - {id: chamber, lib: chamber_inside}
+
+  - id: Cp11
+    bars: [33, 1]
+    style: woodcut_green
+    note: (mirrors C07's caption) The warning by the hatch, painted over.
+    camera: {zoom: [[0, 1.0], [1, 1.05]]}
+    layers:
+      - {id: sign, lib: hatch_painted}
+
+  - id: Cp11b
+    bars: [34, 2]
+    style: woodcut_green
+    note: (mirrors C07) Tomasz passes the hatch the other way. I said it. Nobody heard it first.
+    layers:
+      - {id: wall, lib: hatch_wall, fit: none, height: 1080, anchor: [0, 0], x: 0, y: 0, scroll: {x: -260, mirror: true}}
+      - {id: tomasz, lib: tomasz_run_side, mirror: true, x: 920, y: 1030, height: 760, cycle: {events: falls, per_step: 4}, puppet: [{bob: {events: falls, amp: 9}}]}
+
+  # ---------------------------------------------------------------- the turbine starts (bars 36-45, mirrors C 11-20)
+  - id: Cp12
+    bars: [36, 2]
+    style: woodcut_green
+    note: (mirrors C06) The generator, drawn as a heart. Still; then the first revolution, on the next downbeat.
+    camera: {zoom: [[0, 1.0], [1, 1.04]]}
+    layers:
+      - {id: heart, lib: turbine_heart, puppet: [{squash: {events: first_rev, amp: 0.04, decay: 5}}]}
+
+  - id: Cp13
+    bars: [38, 4]
+    style: woodcut_green
+    note: (mirrors C05) Irena straightens as it spins up. The hall behind her has become a body.
+    camera: {zoom: [[0, 1.08], [1, 1.0]]}
+    layers:
+      - {id: hall, lib: hall_anatomy, blur: 6}
+      - {id: irena, lib: irena_fold, x: 960, y: 1120, height: 1080, keys: [["38:0", 1], ["41:0", 0]], puppet: [{breathe: {events: heart, amp: 0.01, decay: 4}}]}
+
+  - id: Cp14
+    bars: [42, 4]
+    style: woodcut_green
+    note: (mirrors C04) The turbine comes up to speed; each revolution closer to the last.
+    camera: {zoom: [[0, 1.05], [1, 1.0]]}
+    layers:
+      - {id: gen, lib: generator_low}
+      - {id: wheel, lib: flywheel, x: 960, y: 620, height: 820, anchor: [0.5, 0.5], spin: {events: revs_up, deg: 360}}
+      - {id: heart, lib: turbine_heart, opacity: 0.25, puppet: [{squash: {events: revs_up, amp: 0.02, decay: 8}}]}
+
+  # ---------------------------------------------------------------- the panel (bars 46-55, mirrors C 1-10)
+  - id: Cp15
+    bars: [46, 3]
+    style: woodcut_green
+    note: (mirrors C03) The valves turn back, right to left.
+    layers:
+      - {id: panel, lib: panel_close}
+      - {id: v0, lib: valve_wheel, x: 131, y: 504, height: 380, anchor: [0.5, 0.5], tick: {events: valve0, steps: [-72]}}
+      - {id: v1, lib: valve_wheel, x: 569, y: 504, height: 380, anchor: [0.5, 0.5], tick: {events: valve1, steps: [-72]}}
+      - {id: v2, lib: valve_wheel, x: 983, y: 504, height: 380, anchor: [0.5, 0.5], tick: {events: valve2, steps: [-72]}}
+      - {id: v3, lib: valve_wheel, x: 1443, y: 504, height: 380, anchor: [0.5, 0.5], tick: {events: valve3, steps: [-72]}}
+      - {id: v4, lib: valve_wheel, x: 1881, y: 504, height: 380, anchor: [0.5, 0.5], tick: {events: valve4, steps: [-72]}}
+
+  - id: Cp16
+    bars: [49, 1]
+    style: woodcut_green
+    note: (mirrors C02) His hand on the wheel, drawn in the Composite's line.
+    camera: {zoom: [[0, 1.0], [1, 1.06]]}
+    layers:
+      - {id: hand, lib: hand_valve, puppet: [{breathe: {events: heart, amp: 0.008, decay: 4}}]}
+
+  - id: Cp16b
+    bars: [50, 2]
+    style: woodcut_green
+    note: (mirrors C02) Marek at the panel. The way I know my own teeth. From the inside.
+    camera: {zoom: [[0, 1.06], [1, 1.0]]}
+    layers:
+      - {id: panel, lib: control_panel, blur: 4}
+      - {id: marek, lib: marek_panel, mirror: true, x: 960, y: 1120, height: 1100, puppet: [{breathe: {events: heart, amp: 0.006, decay: 4}}]}
+
+  - id: Cp17
+    bars: [52, 4]
+    style: woodcut_green
+    note: (mirrors C01) The hall as a body; the three run back out toward us. The station's name, in the Composite's line.
+    camera: {zoom: [[0, 1.1], [1, 1.0]]}
+    caption: {text: "HYDROELECTRIC STATION No. 4", from: "53", until: "55", style: plate, pos: [96, 1000]}
+    fx: [{flicker: {events: heart, base: 0.9, amount: 0.12, decay: 6}}]
+    layers:
+      - {id: hall, lib: hall_anatomy}
+      - {id: three, lib: three_back, x: 960, y: [[0, 760], [1, 1180]], height: [[0, 220], [1, 620]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 5}}]}

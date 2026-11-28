@@ -83,8 +83,10 @@ class Project:
             self._events[key] = self._build_events(spec)
         return self._events[key]
 
-    def _build_events(self, spec: dict) -> Events:
+    def _build_events(self, spec) -> Events:
         g = self.grid
+        if isinstance(spec, list):              # a union of specs, each with its own shift (e.g. a meter that flips halfway)
+            return Events(sorted(t for part in spec for t in self._build_events(part).times))
         times = []
         if "downbeats" in spec:
             a, b = spec["downbeats"]; times += g.downbeats(a, b)

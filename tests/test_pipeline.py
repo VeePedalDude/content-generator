@@ -204,3 +204,16 @@ def test_hold_locks_every_frame(tmp_path):
     g = proj.grid
     assert not np.array_equal(r.frame(g.t("1:2")), r.frame(g.t("1:9")))          # grain moves in an ordinary shot
     assert np.array_equal(r.frame(g.t("2:0")), r.frame(g.t("2:12")))             # a held shot is one frame, grain and all
+
+
+def test_event_union_with_shifts(tmp_path):
+    import yaml
+    d = tmp_path / "p"; (d / "shots").mkdir(parents=True)
+    (d / "styles.yaml").write_text(yaml.safe_dump({"s": {"prompt": "x"}}))
+    (d / "film.yaml").write_text(yaml.safe_dump({"size": [160, 90], "sections": {"S": {"shots": "shots/S.yaml", "bars": 4}}}))
+    (d / "shots" / "S.yaml").write_text(yaml.safe_dump({"events": {"st": [
+        {"every": [1, 1, [0, 3]], "shift": "0:1"}, {"every": [3, 3, [0, 2]], "shift": "0:-1"}]},
+        "shots": [{"id": "S1", "bars": [1, 4], "style": "s", "layers": []}]}))
+    proj = P.load(d); proj.current = "S"
+    g = proj.grid
+    assert proj.events("st").times == pytest.approx([g.t("1:1"), g.t("1:4"), g.t("2:12"), g.t("3:1")])

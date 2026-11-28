@@ -576,3 +576,50 @@ three_rail:
   prompt: >
     Marek, Irena and Tomasz climbing a flight of stairs beside a long iron rail, seen side-on, Marek leading and Tomasz a step
     behind, bent low, his coat and arm close against the rail.
+
+# ================================================================== section C′: the anatomy (C run backwards; the building has become a body)
+hall_anatomy:
+  kind: plate
+  style: woodcut_green
+  prompt: >
+    The same vast turbine hall, dead-centre in one-point perspective down its central aisle, but drawn as an anatomy: the
+    pipes along the walls are veins and arteries, branching and pulsing; the round generator housings are hearts, ribbed with
+    muscle; the cable bundles overhead are nerves, fanning into fine fibres. Still unmistakably the same hall and the same
+    composition. Machinery printed in oxidized copper green, the vessels in the same ink.
+turbine_heart:
+  kind: plate
+  style: woodcut_green
+  prompt: >
+    Close-up of the top of one generator housing, drawn as a human heart: the steel casing has become muscle and chambers,
+    its pipes are aorta and veins, rivets still visible in the flesh, the turbine shaft entering it like a great vessel.
+    Clinical and unsettling. Printed in oxidized copper green.
+hatch_painted:
+  kind: plate
+  style: woodcut_green
+  prompt: >
+    The round steel hatch of a pressure chamber set in a riveted wall, straight on. A stencilled warning sign beside it has
+    been crudely painted over with thick black brush strokes, so no letter can be read. The hatch hangs open, dark inside.
+hand_valve:
+  kind: plate
+  style: woodcut_green
+  characters: [marek, composite]
+  prompt: >
+    Close-up of Marek's right hand gripping a cast-iron valve wheel on a control panel. The panel is cut in woodcut, but the
+    hand is drawn in fine sepia engraved anatomical line, like the Composite: tendons, knuckle joints and the bones under the
+    skin all visible, as in a surgical atlas.
+composite_cutaway:
+  kind: plate
+  style: engraving
+  characters: [composite]
+  prompt: >
+    An engraved technical plate: the Composite whole again, standing, shown as a cutaway section. A window cut through its
+    ribcage and belly reveals a dense maze of pipes inside it, and in the pipes, three tiny human figures running, one behind
+    another. Fine dimension lines and leader lines (no numbers or letters). Much of the paper left plain.
+pipe_runners:
+  kind: plate
+  style: engraving
+  characters: [marek, irena, tomasz]
+  prompt: >
+    An engraved technical cutaway of a long horizontal pipe inside a body, the near wall of the pipe cut away so we see into
+    it: three tiny human figures, two men and a woman, running along the inside of the pipe from left to right, small, the
+    pipe's ribs and joints and the tissue around it drawn in fine line. Wide.
