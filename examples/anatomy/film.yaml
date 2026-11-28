@@ -29,4 +29,4 @@ sections:
   A: {shots: shots/A.yaml, bars: 55, audio: audio/A.wav}
   B: {shots: shots/B.yaml, bars: 55, audio: audio/B.wav}
   C: {shots: shots/C.yaml, bars: 55, audio: audio/C.wav}
-  D: {shots: shots/D.yaml, bars: 85}            # audio/D.wav (M04 + voices) still to make; bar 43 is 2.0 s of silence
+  D: {shots: shots/D.yaml, bars: 85, audio: audio/D.wav}   # bar 43: 2.0 s of digital silence
