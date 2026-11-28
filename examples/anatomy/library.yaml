@@ -193,3 +193,180 @@ door_leaf:
   kind: cutout
   style: woodcut
   prompt: A single plain steel door leaf with a horizontal push bar and a small wired-glass window, seen straight on, flat, nothing else.
+
+# ================================================================== section B: the settlement
+# ------------------------------------------------------------------ Irena and Tomasz running (woodcut)
+irena_run_front:
+  kind: poses
+  style: woodcut
+  characters: [irena]
+  prompt: Irena running straight toward the viewer, full body, front view, coat open and flaring, scarf flying, face set.
+  poses:
+    - contact: left foot striking the ground in front, right arm forward
+    - passing: right knee coming through, body at its lowest
+    - contact: right foot striking the ground in front, left arm forward
+    - passing: left knee coming through, body at its lowest
+irena_run_side:
+  kind: poses
+  style: woodcut
+  characters: [irena]
+  prompt: Irena running from right to left in exact side profile, full body, coat and scarf streaming behind her.
+  poses:
+    - contact: front foot reaching out and striking, back leg extended
+    - down: weight on the front leg, knee bent, body lowest
+    - passing: back knee swinging through under the body
+    - up: pushing off, both feet nearly off the ground
+tomasz_run_front:
+  kind: poses
+  style: woodcut
+  characters: [tomasz]
+  prompt: Tomasz running heavily straight toward the viewer, full body, front view, big work coat swinging, laboured, older man's stride.
+  poses:
+    - contact: left foot striking the ground in front, right arm forward
+    - passing: right knee coming through, body at its lowest
+    - contact: right foot striking the ground in front, left arm forward
+    - passing: left knee coming through, body at its lowest
+tomasz_run_side:
+  kind: poses
+  style: woodcut
+  characters: [tomasz]
+  prompt: Tomasz running heavily from right to left in exact side profile, full body, head down, work coat swinging.
+  poses:
+    - contact: front foot reaching out and striking, back leg extended
+    - down: weight on the front leg, knee bent, body lowest
+    - passing: back knee swinging through under the body
+    - up: pushing off, the heavier man barely leaving the ground
+three_back:
+  kind: poses
+  style: woodcut
+  characters: [marek, irena, tomasz]
+  prompt: Marek, Irena and Tomasz seen from behind, running side by side away from the viewer, full bodies, a little apart, never quite in step.
+  poses:
+    - Marek's left foot down, Irena's right foot down, Tomasz between steps
+    - Marek's right foot down, Irena's left foot down, Tomasz landing heavily
+
+# ------------------------------------------------------------------ faces and hands (woodcut)
+irena_frame:
+  kind: poses
+  style: woodcut
+  characters: [irena]
+  prompt: Medium shot of Irena from the waist up, facing the viewer, holding a small framed photograph with both hands; we see only the back of the frame (plain cardboard backing).
+  poses:
+    - the frame held low at her waist, she is looking down at it
+    - the frame lifted close to her face, she is staring at it, lips parted
+marek_cu:
+  kind: cutout
+  style: woodcut
+  characters: [marek]
+  prompt: Close-up of Marek's face and shoulders, facing the viewer, very still, the look of someone who recognises a stranger and cannot say from where.
+irena_cu:
+  kind: cutout
+  style: woodcut
+  characters: [irena]
+  prompt: Close-up of Irena's face and shoulders, facing the viewer, very still, clinical composure barely holding, eyes slightly narrowed.
+tomasz_cu:
+  kind: cutout
+  style: woodcut
+  characters: [tomasz]
+  prompt: Close-up of Tomasz's face and shoulders, facing the viewer, very still, looking down slightly, grief he cannot place.
+irena_wrist:
+  kind: cutout
+  style: woodcut
+  characters: [irena]
+  prompt: Extreme close-up of Irena taking her own pulse while running, two fingers of her right hand pressed to the inside of her left wrist, olive coat sleeves, the hands filling the image from left to right.
+
+# ------------------------------------------------------------------ places (woodcut)
+blocks_fog:
+  kind: plate
+  style: woodcut
+  prompt: >
+    High wide view at dawn of a settlement of identical prefabricated concrete apartment blocks receding in rows into
+    thick fog, every block marked with a large painted 17, the nearer rows sharp and dark, the far rows dissolving into
+    fog, a snowy path between them. Overcast, no sun. No people.
+block_side:
+  kind: plate
+  style: woodcut
+  prompt: >
+    The long side of a concrete apartment block seen flat-on as an elevation, in snow: a repeating grid of identical
+    windows, a strip of trodden snow along the bottom. The left and right edges must match so it tiles seamlessly side by side. No people.
+stairwell_up:
+  kind: plate
+  style: woodcut
+  prompt: >
+    Looking straight up the well of a square spiral concrete staircase in an apartment block: flights and iron railings
+    winding up in a tight square spiral to a small skylight at the centre (pale amber light). Strong perspective, the
+    vanishing point at the centre of the frame. No people.
+stairwell_down:
+  kind: plate
+  style: woodcut
+  prompt: >
+    Looking straight down the same square spiral stairwell from the top floor: flights and iron railings winding down
+    into darkness, a dim lit floor far below at the centre of the frame. No people.
+stair_shadows:
+  kind: cutout
+  style: woodcut
+  prompt: >
+    Three long, distorted human shadows climbing, cast on a flight of concrete stairs, seen from above: only the black
+    shadows, nothing else, as if cut from black paper.
+landing_side:
+  kind: plate
+  style: woodcut
+  prompt: >
+    A long apartment-block landing seen side-on as an elevation: a row of identical open doorways, and through every
+    doorway exactly the same small room: the same table, the same cup steaming on it, the same window, all lit amber.
+    The left and right edges must match so it tiles seamlessly side by side. No people.
+dresser:
+  kind: plate
+  style: woodcut
+  prompt: >
+    A small apartment interior: a dark wooden dresser against faded patterned wallpaper peeling at the top corner,
+    crowded with framed family photographs of different sizes standing on it. Lamp light. No people.
+wallpaper:
+  kind: plate
+  style: woodcut
+  prompt: Faded patterned wallpaper on a living-room wall, a darker rectangle where a picture used to hang, lamp light from one side. Nothing else.
+photograph:
+  kind: plate
+  style: woodcut
+  characters: [marek, irena, tomasz]
+  prompt: >
+    An old studio family photograph filling the whole frame, inside its frame: Tomasz seated in the centre, Irena standing
+    on his left with a hand on his shoulder, Marek standing on his right, posed stiffly like a family, wearing older
+    clothes. The photograph is printed in the amber second colour.
+rail_yard:
+  kind: plate
+  style: woodcut
+  prompt: >
+    A rail yard behind the apartment blocks in snow, seen down the tracks in one-point perspective with the vanishing
+    point at the centre: two pairs of rails and their sleepers running straight away from the viewer, a block's back
+    door standing open behind, signal posts, wagons. Overcast winter light. No people.
+valley:
+  kind: plate
+  style: woodcut
+  prompt: >
+    A very wide view across a snowy valley: in the far middle, a concrete dam and a hydroelectric power station with lit
+    windows (amber) and two chimneys; in the foreground, several railway lines crossing the snow diagonally. Overcast
+    winter light, a lot of white sky. No people.
+
+# ------------------------------------------------------------------ the Composite's workshop (engraving)
+workshop:
+  kind: plate
+  style: engraving
+  prompt: >
+    An engraved plate of a maintenance workshop at the back of an apartment block: a pegboard of tools (spanners,
+    hammers, saws), a heavy vice on a workbench, a small lathe, hanging chains, a high window. Much of the paper left
+    plain. No figures.
+cable_hands:
+  kind: plate
+  style: engraving
+  characters: [composite]
+  prompt: >
+    An engraved close-up: the Composite's three hands (human, mechanical, extra-jointed) counting along a single braided
+    cable, fingers spaced along it like a hand on rosary beads.
+jaw_gear:
+  kind: plate
+  style: engraving
+  characters: [composite]
+  prompt: >
+    An engraved extreme close-up of the Composite's head in profile: a human jaw that meets a toothed iron gear, the gear
+    stopped mid-turn, the teeth of the jaw and the teeth of the gear almost meshing.

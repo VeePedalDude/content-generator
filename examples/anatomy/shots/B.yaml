@@ -1,0 +1,172 @@
+# Section B — "The Settlement" (bars 56-110 of the film; local bars 1-55, 1:59.2).
+# Three runners, an eighth apart (falls, falls_i, falls_t), never quite in step until the rail yard.
+# The motif enters one owner at a time (M02): Tomasz bar 1, Irena bar 9, Marek bar 17 on the photograph.
+
+events:
+  pistons: {every: [29, 35, [0, 6]]}
+  lung:    {downbeats: [36, 38]}            # the lung heaves too fast: a piston on every group
+  pistons2: {every: [39, 40, [0, 6]]}
+  counting: {every: [33, 35, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]}
+  pulse:   {downbeats: [52, 55]}
+
+shots:
+  - id: B01
+    bars: [1, 5]
+    style: woodcut
+    note: Crane down onto the blocks in fog; three small figures running toward us, out of step.
+    camera: {y: [[0, -120], [1, 40]], zoom: [[0, 1.0], [1, 1.08]]}
+    caption: {text: "SETTLEMENT 17 · POP. 3", from: "2", until: "4", style: typewriter, pos: [96, 1000]}
+    fx: [{snow: {count: 300, speed: 40, size: 2.5, opacity: 0.7}}]
+    layers:
+      - {id: blocks, lib: blocks_fog}
+      - {id: tomasz, lib: tomasz_run_front, x: 1180, y: [[0, 830], [1, 900]], height: [[0, 230], [1, 300]], cycle: {events: falls_t, per_step: 2}, puppet: [{bob: {events: falls_t, amp: 4}}]}
+      - {id: irena,  lib: irena_run_front,  x: 960,  y: [[0, 860], [1, 940]], height: [[0, 240], [1, 320]], cycle: {events: falls_i, per_step: 2}, puppet: [{bob: {events: falls_i, amp: 4}}]}
+      - {id: marek,  lib: marek_run_front,  x: 740,  y: [[0, 880], [1, 970]], height: [[0, 260], [1, 340]], cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 4}}]}
+
+  - id: B02
+    bars: [6, 3]
+    style: woodcut
+    note: Alongside them, in profile; the block slides past.
+    layers:
+      - {id: wall, lib: block_side, fit: none, height: 1080, anchor: [0, 0], x: 0, y: 0, scroll: {x: 380}}
+      - {id: tomasz, lib: tomasz_run_side, x: 1380, y: 1000, height: 620, cycle: {events: falls_t, per_step: 4}, puppet: [{bob: {events: falls_t, amp: 8}}]}
+      - {id: irena,  lib: irena_run_side,  x: 940,  y: 1010, height: 600, cycle: {events: falls_i, per_step: 4}, puppet: [{bob: {events: falls_i, amp: 8}}]}
+      - {id: marek,  lib: marek_run_side,  x: 500,  y: 1020, height: 640, cycle: {events: falls, per_step: 4}, puppet: [{bob: {events: falls, amp: 8}}]}
+
+  - id: B03
+    bars: [9, 2]
+    style: woodcut
+    note: Into the entrance of a block, away from us.
+    fx: [{snow: {count: 300, speed: 50, size: 3}}]
+    layers:
+      - {id: entrance, lib: block17_entrance}
+      - {id: three, lib: three_back, x: 960, y: [[0, 1150], [1, 760]], height: [[0, 700], [1, 300]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 6}}]}
+
+  - id: B04
+    bars: [11, 3]
+    style: woodcut
+    note: Up the stairwell; the spiral turns as they climb.
+    camera: {rot: [[0, 0], [1, 40, linear]], zoom: [[0, 1.0], [1, 1.25]], shake: {events: falls, amp: 3}}
+    layers:
+      - {id: well, lib: stairwell_up, overscan: 1.45}
+
+  - id: B05
+    bars: [14, 3]
+    style: woodcut
+    note: The landing. Every door opens on the same room, the same cup, still warm.
+    layers:
+      - {id: landing, lib: landing_side, fit: none, height: 1080, anchor: [0, 0], x: 0, y: 0, scroll: {x: 300}}
+
+  - id: B06
+    bars: [17, 3]
+    style: woodcut
+    note: The dresser of photographs. Slow push.
+    camera: {zoom: [[0, 1.0], [1, 1.18]], y: [[0, 0], [1, -30]]}
+    layers:
+      - {id: dresser, lib: dresser}
+
+  - id: B07
+    bars: [20, 3]
+    style: woodcut
+    note: Irena lifts a frame toward herself.
+    camera: {zoom: [[0, 1.0], [1, 1.06]]}
+    layers:
+      - {id: wall, lib: wallpaper}
+      - {id: irena, lib: irena_frame, x: 960, y: 1100, height: 1080, keys: [["20:0", 0], ["21:6", 1]], puppet: [{breathe: {rate: 0.25, amp: 0.008}}]}
+
+  - id: B08
+    bars: [23, 3]
+    style: woodcut
+    note: The photograph. The three of them, posed as a family.
+    camera: {zoom: [[0, 1.0], [1, 1.1]]}
+    layers:
+      - {id: photo, lib: photograph}
+
+  - id: B09
+    bars: [26, 3]
+    style: woodcut
+    note: Three faces, side by side; each catches up with the photograph in turn.
+    layers:
+      - {id: dark, lib: wallpaper, opacity: 0.25}
+      - {id: tomasz, lib: tomasz_cu, x: 330,  y: 1100, height: 900, puppet: [{breathe: {rate: 0.2, amp: 0.01}}], from: "26:0"}
+      - {id: irena,  lib: irena_cu,  x: 960,  y: 1100, height: 900, puppet: [{breathe: {rate: 0.23, amp: 0.01}}], from: "26:6"}
+      - {id: marek,  lib: marek_cu,  x: 1590, y: 1100, height: 900, puppet: [{breathe: {rate: 0.21, amp: 0.01}}], from: "27:0"}
+
+  # ---------------------------------------------------------------- the Composite in the workshop (engraving)
+  - id: B10
+    bars: [29, 4]
+    style: engraving
+    note: The workshop behind the block. Its three regions move on their own clocks.
+    camera: {zoom: [[0, 1.0], [1, 1.05]]}
+    layers:
+      - {id: shop, lib: workshop}
+      - {id: comp, lib: composite_walk, x: 1060, y: 1030, height: 880, cycle: {fps: 3, order: [0, 1, 2, 1]}, puppet: [{squash: {events: pistons, amp: 0.02}}, {sway: {amp: 1.2, freq: 0.4}}]}
+
+  - id: B11
+    bars: [33, 3]
+    style: engraving
+    note: Its hands count along a cable, one bead an eighth.
+    camera: {zoom: [[0, 1.0], [1, 1.08]], shake: {events: counting, amp: 1.5, decay: 20}}
+    layers:
+      - {id: hands, lib: cable_hands, puppet: [{flash: {events: counting, amount: 0.06, decay: 14}}]}
+
+  - id: B12
+    bars: [36, 3]
+    style: engraving
+    note: The lung heaves too fast, a piston on every group.
+    camera: {zoom: [[0, 1.0], [1, 1.04]]}
+    layers:
+      - {id: paper, lib: workshop, opacity: 0.35}
+      - {id: lung, lib: roundel_lung, x: 960, y: 540, height: 1000, anchor: [0.5, 0.5], puppet: [{squash: {events: lung, amp: 0.06, decay: 10}}, {breathe: {events: lung, amp: 0.03, decay: 6}}]}
+
+  - id: B13
+    bars: [39, 2]
+    style: engraving
+    note: The jaw and the gear have stopped. Hold.
+    camera: {zoom: [[0, 1.0], [1, 1.02]]}
+    layers:
+      - {id: jaw, lib: jaw_gear}
+
+  # ---------------------------------------------------------------- out the back
+  - id: B14
+    bars: [41, 3]
+    style: woodcut
+    note: Down the stairwell; something climbs. Louder, more of them.
+    camera: {rot: [[0, 0], [1, -25, linear]], zoom: [[0, 1.0], [1, 1.15]], shake: {events: falls, amp: 3}}
+    layers:
+      - {id: well, lib: stairwell_down, overscan: 1.45}
+      - {id: shadows, lib: stair_shadows, x: 960, y: 540, height: [[0, 300], [1, 520]], anchor: [0.5, 0.5], opacity: 0.85, blend: multiply, rot: [[0, 0], [1, 60, linear]], puppet: [{jitter: {amp: 3}}]}
+
+  - id: B15
+    bars: [44, 4]
+    style: woodcut
+    note: Out the back door into the rail yard; the camera backs away down the tracks in front of them.
+    camera: {shake: {events: falls, amp: 4}}
+    fx: [{snow: {count: 350, speed: 60, size: 3}}]
+    layers:
+      - {id: yard, lib: rail_yard, tunnel: {speed: -0.22, factor: 1.6, origin: [960, 540]}}
+      - {id: tomasz, lib: tomasz_run_front, x: 1220, y: 900, height: 460, cycle: {events: falls_t, per_step: 2}, puppet: [{bob: {events: falls_t, amp: 9}}]}
+      - {id: irena,  lib: irena_run_front,  x: 700,  y: 940, height: 500, cycle: {events: falls_i, per_step: 2}, puppet: [{bob: {events: falls_i, amp: 9}}]}
+      - {id: marek,  lib: marek_run_front,  x: 960,  y: 1010, height: 600, cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 10}}]}
+
+  - id: B16
+    bars: [48, 4]
+    style: woodcut
+    note: Across the tracks; the power station across the valley.
+    camera: {zoom: [[0, 1.0], [1, 1.04]]}
+    fx: [{snow: {count: 250, speed: 40, size: 2}}]
+    layers:
+      - {id: valley, lib: valley}
+      - {id: tomasz, lib: tomasz_run_side, mirror: true, x: [[0, 130], [1, 1090, linear]], y: 900, height: 170, cycle: {events: falls, per_step: 4}}
+      - {id: irena,  lib: irena_run_side,  mirror: true, x: [[0, 220], [1, 1180, linear]], y: 905, height: 160, cycle: {events: falls, per_step: 4}}
+      - {id: marek,  lib: marek_run_side,  mirror: true, x: [[0, 310], [1, 1270, linear]], y: 910, height: 175, cycle: {events: falls, per_step: 4}}
+
+  - id: B17
+    bars: [52, 4]
+    style: woodcut
+    note: Irena takes her own pulse on the run. One-forty.
+    camera: {shake: {events: falls, amp: 9}, drift: 6}
+    layers:
+      - {id: bg, lib: corridor_soft, blur: 14, opacity: 0.6}
+      - {id: wrist, lib: irena_wrist, x: 960, y: 540, height: 1100, anchor: [0.5, 0.5], puppet: [{squash: {events: pulse, amp: 0.012, decay: 14}}, {bob: {events: falls, amp: 12}}]}
+    fx: [{glow: {events: pulse, amount: 0.25, decay: 10, color: "#D9A441"}}]

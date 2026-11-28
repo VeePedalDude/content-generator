@@ -27,3 +27,4 @@ events:                       # shared by every section (a section's own events:
 
 sections:
   A: {shots: shots/A.yaml, bars: 55, audio: audio/A.wav}
+  B: {shots: shots/B.yaml, bars: 55, audio: audio/B.wav}
