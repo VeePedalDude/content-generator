@@ -66,6 +66,7 @@ gen:
   style: engraving         # default: the shot's style
   size: 1536x1024          # default: image.plate_size / image.cutout_size
   variant: 1               # bump to get a new take of the same prompt
+  key_holes: true          # hand-made cut-outs with openings (a spoked wheel): clear the enclosed ground too
 ```
 
 ### Placement

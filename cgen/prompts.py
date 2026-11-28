@@ -32,6 +32,7 @@ class Request:
     transparent: bool
     refs: list = field(default_factory=list)      # asset keys of reference images
     variant: int = 0
+    key_holes: bool = False                       # import: also clear enclosed background (spoked wheels, rings)
 
     def digest(self, image_cfg: dict) -> str:
         h = hashlib.sha1(json.dumps({
@@ -106,7 +107,7 @@ def _requests(proj, g, base, style) -> list[Request]:
     text = compose(proj, style, kind, g["prompt"], chars, g.get("extra", ""))
     if kind == "cutout" and chroma:
         text += CHROMA
-    return [Request(base, kind, text, size, kind == "cutout" and not chroma, refs, variant)]
+    return [Request(base, kind, text, size, kind == "cutout" and not chroma, refs, variant, bool(g.get("key_holes")))]
 
 
 def ref_requests(proj) -> list[Request]:

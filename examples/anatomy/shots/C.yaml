@@ -46,11 +46,11 @@ shots:
     note: The valves turn, left to right, one per group.
     layers:
       - {id: panel, lib: panel_close}
-      - {id: v0, lib: valve_wheel, x: 260,  y: 540, height: 300, anchor: [0.5, 0.5], tick: {events: valve0, steps: [72]}}
-      - {id: v1, lib: valve_wheel, x: 610,  y: 540, height: 300, anchor: [0.5, 0.5], tick: {events: valve1, steps: [72]}}
-      - {id: v2, lib: valve_wheel, x: 960,  y: 540, height: 300, anchor: [0.5, 0.5], tick: {events: valve2, steps: [72]}}
-      - {id: v3, lib: valve_wheel, x: 1310, y: 540, height: 300, anchor: [0.5, 0.5], tick: {events: valve3, steps: [72]}}
-      - {id: v4, lib: valve_wheel, x: 1660, y: 540, height: 300, anchor: [0.5, 0.5], tick: {events: valve4, steps: [72]}}
+      - {id: v0, lib: valve_wheel, x: 131, y: 504, height: 380, anchor: [0.5, 0.5], tick: {events: valve0, steps: [72]}}
+      - {id: v1, lib: valve_wheel, x: 569, y: 504, height: 380, anchor: [0.5, 0.5], tick: {events: valve1, steps: [72]}}
+      - {id: v2, lib: valve_wheel, x: 983, y: 504, height: 380, anchor: [0.5, 0.5], tick: {events: valve2, steps: [72]}}
+      - {id: v3, lib: valve_wheel, x: 1443, y: 504, height: 380, anchor: [0.5, 0.5], tick: {events: valve3, steps: [72]}}
+      - {id: v4, lib: valve_wheel, x: 1881, y: 504, height: 380, anchor: [0.5, 0.5], tick: {events: valve4, steps: [72]}}
 
   - id: C04
     bars: [11, 4]
@@ -139,12 +139,20 @@ shots:
 
   # ---------------------------------------------------------------- down
   - id: C14
-    bars: [43, 3]
+    bars: [43, 2]
     style: woodcut_green
-    note: The floor hatch, from above. They drop through.
+    note: Across the grating toward the floor hatch.
+    camera: {zoom: [[0, 1.0], [1, 1.15]], shake: {events: falls, amp: 6}}
+    layers:
+      - {id: three, src: incoming/three_top.png, fit: cover, puppet: [{bob: {events: falls, amp: 6}}]}
+
+  - id: C14b
+    bars: [45, 1]
+    style: woodcut_green
+    note: The hatch, from above. They have dropped through.
+    camera: {zoom: [[0, 1.0], [1, 1.35, in]]}
     layers:
       - {id: floor, lib: floor_hatch}
-      - {id: three, lib: three_top, anchor: [0.5, 0.5], x: [[0, 380], [0.7, 960]], y: [[0, 900], [0.7, 560]], height: [[0, 420], [0.7, 340], [0.95, 60]], opacity: [[0.8, 1.0], [0.95, 0.0]], puppet: [{bob: {events: falls, amp: 4}}]}
 
   - id: C15
     bars: [46, 6]
@@ -153,7 +161,6 @@ shots:
     camera: {rot: [[0, 0], [1, -120, linear]], zoom: [[0, 1.0], [1, 1.3]]}
     layers:
       - {id: spiral, lib: iron_spiral, overscan: 1.45}
-      - {id: three, lib: three_top, anchor: [0.5, 0.5], x: 960, y: [[0, 860], [1, 600]], height: [[0, 260], [1, 90]], parallax: 0.2, rot: [[0, 0], [1, 240, linear]], puppet: [{bob: {events: falls, amp: 3}}]}
 
   - id: C16
     bars: [52, 4]
@@ -163,5 +170,4 @@ shots:
     layers:
       - {id: marek, lib: marek_mcu, x: 480, y: 1100, height: 1000, clip: [0, 0, 950, 1080], cycle: {events: breath, per_step: 1}, puppet: [{breathe: {events: breath, amp: 0.02, decay: 3}}]}
       - {id: paper, lib: eng_corridor, clip: [970, 0, 1920, 1080], opacity: 0.55}
-      - {id: cyl, lib: piston_cylinder, x: 1440, y: 1000, height: 760, clip: [970, 0, 1920, 1080]}
-      - {id: rod, lib: piston_rod, x: 1440, y: [[0, 560]], height: 620, clip: [970, 0, 1920, 1080], puppet: [{bob: {events: breath, amp: 90}}]}
+      - {id: cyl, lib: piston_cylinder, x: 1440, y: 1010, height: 900, clip: [970, 0, 1920, 1080], puppet: [{squash: {events: breath, amp: 0.06, decay: 4}}, {bob: {events: breath, amp: 20}}]}

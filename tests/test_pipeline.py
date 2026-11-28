@@ -176,3 +176,13 @@ def test_spin_clip_and_intercut(tmp_path):
     from cgen.grid import Events
     ev = Events([0.0, 1.0, 3.0])
     assert ev.phase(2.0) == (1, 0.5) and ev.phase(5.0)[1] == 1.0     # spin: 1.5 turns at t=2, held after the last
+
+
+def test_key_holes_clears_enclosed_ground():
+    from cgen.assets import key_background
+    im = Image.new("RGB", (100, 100), (236, 228, 212))
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(im); d.ellipse((10, 10, 90, 90), outline=(20, 20, 20), width=8); d.line((50, 10, 50, 90), fill=(20, 20, 20), width=8)
+    a0 = np.asarray(key_background(im, trim=0, feather=0))[..., 3]
+    a1 = np.asarray(key_background(im, trim=0, feather=0, holes=True))[..., 3]
+    assert a0[50, 30] == 255 and a1[50, 30] == 0 and a1[50, 50] == 255     # gap between spokes: kept by default, cleared with holes

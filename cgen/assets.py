@@ -105,7 +105,7 @@ def ensure_alpha(im: Image.Image, chroma=False) -> Image.Image:
     return Image.fromarray(out, "RGBA")
 
 
-def key_background(im: Image.Image, trim: int = 3, tol: float = 38.0, feather: float = 1.2) -> Image.Image:
+def key_background(im: Image.Image, trim: int = 3, tol: float = 38.0, feather: float = 1.2, holes: bool = False) -> Image.Image:
     """Cut a subject out of a flat paper/grey ground: only ground that is CONNECTED to the image border goes
     transparent, so light areas inside the subject (a face, a highlight) survive. Trims a few px first, since
     crops from a grid sheet often carry a sliver of gutter or panel line."""
@@ -121,6 +121,10 @@ def key_background(im: Image.Image, trim: int = 3, tol: float = 38.0, feather: f
     n, lab = cv2.connectedComponents(near, connectivity=4)
     edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     bg = np.isin(lab, list(edge)) & (near > 0)
+    if holes:                                   # objects with openings (a spoked wheel): enclosed ground goes too
+        sizes = np.bincount(lab.ravel())
+        big = [i for i in range(1, n) if sizes[i] > 0.002 * h * w]
+        bg |= np.isin(lab, big) & (near > 0)
     alpha = (~bg).astype(np.float32)
     alpha = cv2.morphologyEx(alpha, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))       # drop specks of paper grain
     if feather:
@@ -170,7 +174,7 @@ def import_folder(store: "Store", reqs, folder, log=print, upscale_to=True):
         target = max(int(x) for x in req.size.split("x"))
         if req.kind in ("cutout", "poses"):
             has_alpha = im.mode in ("RGBA", "LA") and (np.asarray(im.convert("RGBA"))[..., 3] < 250).mean() > 0.02
-            im = im if has_alpha else key_background(im)
+            im = im if has_alpha else key_background(im, holes=getattr(req, "key_holes", False))
         if upscale_to:
             im = upscale(im, target)
         p = store._file(req)

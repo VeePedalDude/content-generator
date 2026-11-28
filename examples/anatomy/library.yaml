@@ -397,6 +397,7 @@ panel_close:
     row, evenly spaced across the frame, with NO wheels on them; pipes and rivets around them. Printed with oxidized green.
 valve_wheel:
   kind: cutout
+  key_holes: true
   style: woodcut_green
   prompt: A single cast-iron valve wheel with five spokes and a round hub, seen exactly face-on, nothing else.
 generator_low:
