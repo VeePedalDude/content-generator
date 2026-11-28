@@ -153,3 +153,26 @@ def test_mirrored_scroll_covers_the_frame(tmp_path):
     for t in (0.0, 0.37, 1.9, 3.1):
         f = r.frame(t)
         assert f[..., 0].min() > 120, t           # red everywhere: no black gap at any column
+
+
+def test_spin_clip_and_intercut(tmp_path):
+    import yaml
+    from cgen.compositor import SectionRenderer
+    d = tmp_path / "p"; (d / "shots").mkdir(parents=True)
+    Image.new("RGB", (64, 64), (200, 30, 30)).save(d / "red.png")
+    Image.new("RGB", (64, 64), (30, 30, 200)).save(d / "blue.png")
+    (d / "film.yaml").write_text(yaml.safe_dump({"size": [320, 180], "sections": {"S": {"shots": "shots/S.yaml", "bars": 2}},
+                                                 "events": {"revs": {"list": [0.0, 1.0, 3.0]}}}))
+    (d / "shots" / "S.yaml").write_text(yaml.safe_dump({"shots": [{"id": "S1", "bars": [1, 2], "layers": [
+        {"id": "a", "src": "red.png", "fit": "cover", "on_events": {"events": "downbeats", "parity": 0}},
+        {"id": "b", "src": "blue.png", "fit": "cover", "on_events": {"events": "downbeats", "parity": 1}, "clip": [160, 0, 320, 180]}]}]}))
+    proj = P.load(d)
+    r = SectionRenderer(proj, "S", Store(proj))
+    g = proj.grid
+    f0 = r.frame(g.t("1:1"))                      # after downbeat 1 (index 1): parity 0 -> red, blue hidden
+    f1 = r.frame(g.t("1:4"))                      # after downbeat 2: parity 1 -> blue, but only on the right half
+    assert f0[90, 80, 0] > 120 and f0[90, 240, 2] < 120
+    assert f1[90, 240, 2] > 120 and f1[90, 80].max() < 40
+    from cgen.grid import Events
+    ev = Events([0.0, 1.0, 3.0])
+    assert ev.phase(2.0) == (1, 0.5) and ev.phase(5.0)[1] == 1.0     # spin: 1.5 turns at t=2, held after the last

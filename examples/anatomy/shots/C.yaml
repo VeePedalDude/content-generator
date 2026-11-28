@@ -1,0 +1,167 @@
+# Section C — "The Machinery" (bars 111-165 of the film; local bars 1-55, 1:59.2).
+# Breathing and heartbeat lead; by bar 55 they have become pistons and turbine (M03).
+# The turbine's revolutions are the same list the score plays: one per group downbeat at speed, then each further
+# apart, the last on 19:0. Irena's pain lands on it; everything stops.
+
+events:
+  revs:
+    downbeats: [1, 10]
+    list: [21.6667, 21.8333, 22.03, 22.2621, 22.5359, 22.859, 23.2403, 23.6903, 24.2212, 24.8476, 25.5869, 26.4592, 27.4885, 28.7031, 30.1363, 31.8275, 33.8232, 36.178, 39.0]
+  last_rev: {at: ["19:0"]}
+  valve0: {every: [8, 10, [0]]}
+  valve1: {every: [8, 10, [3]]}
+  valve2: {every: [8, 10, [6]]}
+  valve3: {every: [8, 10, [8]]}
+  valve4: {every: [8, 10, [11]]}
+  heart:  {downbeats: [1, 18]}
+  pistons: {every: [29, 42, [0, 6]]}
+  whips:  {every: [33, 38, [0, 6]]}
+  cut:    {downbeats: [39, 42]}
+  breath: {every: [52, 55, [0, 6]]}
+
+shots:
+  - id: C01
+    bars: [1, 4]
+    style: woodcut_green
+    note: The turbine hall; the three run in, away from us, small under the machines.
+    camera: {zoom: [[0, 1.0], [1, 1.1]]}
+    caption: {text: "HYDROELECTRIC STATION No. 4", from: "1", until: "3", style: typewriter, pos: [96, 1000]}
+    fx: [{flicker: {events: heart, base: 0.9, amount: 0.12, decay: 6}}]
+    layers:
+      - {id: hall, lib: turbine_hall}
+      - {id: three, lib: three_back, x: 960, y: [[0, 1180], [1, 760]], height: [[0, 620], [1, 220]], cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 5}}]}
+
+  - id: C02
+    bars: [5, 3]
+    style: woodcut_green
+    note: Marek at the panel. He knows this panel.
+    camera: {zoom: [[0, 1.0], [1, 1.06]]}
+    layers:
+      - {id: panel, lib: control_panel, blur: 4}
+      - {id: marek, lib: marek_panel, x: 960, y: 1120, height: 1100, puppet: [{breathe: {events: heart, amp: 0.006, decay: 4}}]}
+
+  - id: C03
+    bars: [8, 3]
+    style: woodcut_green
+    note: The valves turn, left to right, one per group.
+    layers:
+      - {id: panel, lib: panel_close}
+      - {id: v0, lib: valve_wheel, x: 260,  y: 540, height: 300, anchor: [0.5, 0.5], tick: {events: valve0, steps: [72]}}
+      - {id: v1, lib: valve_wheel, x: 610,  y: 540, height: 300, anchor: [0.5, 0.5], tick: {events: valve1, steps: [72]}}
+      - {id: v2, lib: valve_wheel, x: 960,  y: 540, height: 300, anchor: [0.5, 0.5], tick: {events: valve2, steps: [72]}}
+      - {id: v3, lib: valve_wheel, x: 1310, y: 540, height: 300, anchor: [0.5, 0.5], tick: {events: valve3, steps: [72]}}
+      - {id: v4, lib: valve_wheel, x: 1660, y: 540, height: 300, anchor: [0.5, 0.5], tick: {events: valve4, steps: [72]}}
+
+  - id: C04
+    bars: [11, 4]
+    style: woodcut_green
+    note: The turbine winds down; each revolution further from the last.
+    camera: {zoom: [[0, 1.0], [1, 1.05]]}
+    layers:
+      - {id: gen, lib: generator_low}
+      - {id: wheel, lib: flywheel, x: 960, y: 620, height: 820, anchor: [0.5, 0.5], spin: {events: revs, deg: 360}}
+
+  - id: C05
+    bars: [15, 4]
+    style: woodcut_green
+    note: Irena folds forward, a hand to her sternum, as it winds down.
+    camera: {zoom: [[0, 1.0], [1, 1.08]]}
+    layers:
+      - {id: hall, lib: turbine_hall, blur: 6}
+      - {id: irena, lib: irena_fold, x: 960, y: 1120, height: 1080, keys: [["15:0", 0], ["18:0", 1]], puppet: [{breathe: {events: heart, amp: 0.01, decay: 4}}]}
+
+  - id: C06
+    bars: [19, 2]
+    style: woodcut_green
+    note: The last revolution, on the downbeat. Then nothing moves.
+    camera: {shake: {events: last_rev, amp: 14, decay: 5}}
+    layers:
+      - {id: shaft, lib: shaft_closeup}
+
+  - id: C07
+    bars: [21, 3]
+    style: woodcut_green
+    note: Tomasz passes the open hatch of the pressure chamber.
+    caption: {text: "PRESSURE CHAMBER — DO NOT ENTER", from: "21", until: "23", style: typewriter, pos: [96, 1000]}
+    layers:
+      - {id: wall, lib: hatch_wall, fit: none, height: 1080, anchor: [0, 0], x: 0, y: 0, scroll: {x: 260, mirror: true}}
+      - {id: tomasz, lib: tomasz_run_side, x: 1000, y: 1030, height: 760, cycle: {events: falls_t, per_step: 4}, puppet: [{bob: {events: falls_t, amp: 9}}]}
+
+  - id: C08
+    bars: [24, 3]
+    style: woodcut
+    note: Inside the chamber. Empty. His voice, from in here.
+    camera: {zoom: [[0, 1.0], [1, 1.12]]}
+    layers:
+      - {id: chamber, lib: chamber_inside}
+
+  - id: C09
+    bars: [27, 2]
+    style: woodcut
+    note: Tomasz. That was my voice. I have not said it yet.
+    layers:
+      - {id: bg, lib: chamber_inside, blur: 12, opacity: 0.7}
+      - {id: tomasz, lib: tomasz_listen, x: 960, y: 1120, height: 1100, puppet: [{breathe: {rate: 0.25, amp: 0.008}}]}
+
+  # ---------------------------------------------------------------- the Composite holding on (engraving)
+  - id: C10
+    bars: [29, 4]
+    style: engraving
+    note: Its parts pull away from each other; a technical drawing of a body coming apart.
+    camera: {zoom: [[0, 0.95], [1, 1.1]]}
+    layers:
+      - {id: plate, lib: composite_exploded, reveal: [[0, 0.0], [0.35, 1.0, linear]], reveal_mode: passes, puppet: [{squash: {events: pistons, amp: 0.012}}]}
+
+  - id: C11
+    bars: [33, 3]
+    style: engraving
+    note: Cables whip out and clamp back. It calls this holding on.
+    camera: {shake: {events: whips, amp: 10, decay: 9}, zoom: [[0, 1.05], [1, 1.12]]}
+    layers:
+      - {id: cables, lib: cables_whip, puppet: [{warp: {amp: 7, freq: 2.5, speed: 1.2}}, {squash: {events: whips, amp: 0.025, decay: 10}}]}
+
+  - id: C12
+    bars: [36, 3]
+    style: woodcut_green
+    note: Their side. The cables come at us.
+    camera: {zoom: [[0, 1.0], [1, 1.25, in]], shake: {events: downbeats, amp: 8, decay: 8}}
+    layers:
+      - {id: cables, lib: cables_pov, puppet: [{warp: {amp: 10, freq: 2.0, speed: 1.5}}, {squash: {events: downbeats, amp: -0.03, decay: 8}}]}
+
+  - id: C13
+    bars: [39, 4]
+    style: engraving
+    note: A cut on every group downbeat, between its side and theirs.
+    camera: {shake: {events: cut, amp: 6, decay: 10}}
+    layers:
+      - {id: its, lib: cables_whip, on_events: {events: cut, parity: 0}, puppet: [{warp: {amp: 7, freq: 2.5, speed: 1.2}}]}
+      - {id: theirs, lib: cables_pov, on_events: {events: cut, parity: 1}, scale: 1.15, puppet: [{warp: {amp: 10, freq: 2.0, speed: 1.5}}]}
+
+  # ---------------------------------------------------------------- down
+  - id: C14
+    bars: [43, 3]
+    style: woodcut_green
+    note: The floor hatch, from above. They drop through.
+    layers:
+      - {id: floor, lib: floor_hatch}
+      - {id: three, lib: three_top, anchor: [0.5, 0.5], x: [[0, 380], [0.7, 960]], y: [[0, 900], [0.7, 560]], height: [[0, 420], [0.7, 340], [0.95, 60]], opacity: [[0.8, 1.0], [0.95, 0.0]], puppet: [{bob: {events: falls, amp: 4}}]}
+
+  - id: C15
+    bars: [46, 6]
+    style: woodcut_green
+    note: Down the iron spiral, round and round.
+    camera: {rot: [[0, 0], [1, -120, linear]], zoom: [[0, 1.0], [1, 1.3]]}
+    layers:
+      - {id: spiral, lib: iron_spiral, overscan: 1.45}
+      - {id: three, lib: three_top, anchor: [0.5, 0.5], x: 960, y: [[0, 860], [1, 600]], height: [[0, 260], [1, 90]], parallax: 0.2, rot: [[0, 0], [1, 240, linear]], puppet: [{bob: {events: falls, amp: 3}}]}
+
+  - id: C16
+    bars: [52, 4]
+    style: woodcut
+    note: One rhythm, two presses. His breath on the left; a piston on the right.
+    fx: [{glow: {events: breath, amount: 0.12, decay: 5, color: "#D9A441"}}]
+    layers:
+      - {id: marek, lib: marek_mcu, x: 480, y: 1100, height: 1000, clip: [0, 0, 950, 1080], cycle: {events: breath, per_step: 1}, puppet: [{breathe: {events: breath, amp: 0.02, decay: 3}}]}
+      - {id: paper, lib: eng_corridor, clip: [970, 0, 1920, 1080], opacity: 0.55}
+      - {id: cyl, lib: piston_cylinder, x: 1440, y: 1000, height: 760, clip: [970, 0, 1920, 1080]}
+      - {id: rod, lib: piston_rod, x: 1440, y: [[0, 560]], height: 620, clip: [970, 0, 1920, 1080], puppet: [{bob: {events: breath, amp: 90}}]}

@@ -173,6 +173,10 @@ class SectionRenderer:
             return
         if "until" in L and t >= self.g.t(L["until"]) - 1e-6:
             return
+        if L.get("on_events"):                              # intercut: show only on alternate events (parity 0 or 1)
+            o = L["on_events"]
+            if (self.proj.events(o.get("events", "downbeats")).index(t) - 1) % 2 != o.get("parity", 0):
+                return
         ims = self.images(shot, L)
         if not ims:
             return
@@ -244,6 +248,10 @@ class SectionRenderer:
         if L.get("tick"):                                    # a hand that steps on events: steps cycle, e.g. [6, 6, -6] = forward 2, back 1
             o = L["tick"]; n = self.proj.events(o["events"]).index(t); st = o.get("steps", [6]); per = sum(st)
             rot += (n // len(st)) * per + sum(st[: n % len(st)])
+        if L.get("spin"):                                   # continuous rotation: one turn (deg) per interval between events, still after the last
+            o = L["spin"]; k, ph = self.proj.events(o["events"]).phase(t)
+            if k >= 0:
+                rot += o.get("deg", 360) * (k + ph) * (-1 if o.get("reverse") else 1)
         flip = -1 if L.get("mirror") else 1
         M = _affine(scale * sxm * flip * V("sx", 1.0), scale * sym, rot, ax * w, ay * h, x, y)
         par = L.get("parallax", 1.0)
@@ -293,6 +301,10 @@ class SectionRenderer:
                 warped[..., :3] *= bright
             if alpha_mul != 1.0:
                 warped *= alpha_mul
+            if L.get("clip"):                               # screen-space window [x0, y0, x1, y1] (design px): split screens
+                x0, y0, x1, y1 = (int(round(v * self.k)) for v in L["clip"])
+                m = np.zeros((H, W, 1), np.float32); m[max(0, y0):y1, max(0, x0):x1] = 1
+                warped *= m
             _blend(acc, warped, blend)
 
     # ---------------------------------------------------------------- shot fx, grade, captions

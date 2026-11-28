@@ -369,3 +369,124 @@ jaw_gear:
   prompt: >
     An engraved extreme close-up of the Composite's head in profile: a human jaw that meets a toothed iron gear, the gear
     stopped mid-turn, the teeth of the jaw and the teeth of the gear almost meshing.
+
+# ================================================================== section C: the machinery
+turbine_hall:
+  kind: plate
+  style: woodcut_green
+  prompt: >
+    The vast turbine hall of a 1970s hydroelectric power station, seen dead-centre in one-point perspective down its
+    central aisle, the vanishing point at the centre: two rows of huge round generator housings on both sides, a gantry
+    crane overhead, tall windows at the far end, pipes along the walls. The machinery is printed in an oxidized copper green.
+control_panel:
+  kind: plate
+  style: woodcut_green
+  prompt: >
+    A long steel control panel in a power station: rows of round gauges, switches and five valve wheels along the bottom,
+    seen straight on and slightly from above, cables running into it. The panel is printed in an oxidized copper green.
+marek_panel:
+  kind: cutout
+  style: woodcut
+  characters: [marek]
+  prompt: Medium shot of Marek from the waist up behind a control panel edge, facing the viewer, both hands on a valve wheel, eyes running along the panel as if he knows it by heart.
+panel_close:
+  kind: plate
+  style: woodcut_green
+  prompt: >
+    Close-up of the lower part of a steel control panel: five bare valve stems sticking out of the panel in a straight
+    row, evenly spaced across the frame, with NO wheels on them; pipes and rivets around them. Printed with oxidized green.
+valve_wheel:
+  kind: cutout
+  style: woodcut_green
+  prompt: A single cast-iron valve wheel with five spokes and a round hub, seen exactly face-on, nothing else.
+generator_low:
+  kind: plate
+  style: woodcut_green
+  prompt: >
+    Low angle, looking up at one enormous generator housing in a turbine hall, its round top towering over the viewer,
+    the hall's roof trusses and crane far above. Machinery printed in oxidized copper green.
+flywheel:
+  kind: cutout
+  style: woodcut_green
+  prompt: A huge spoked iron flywheel with a heavy rim and a ring of bolts around its hub, seen exactly face-on, nothing else.
+shaft_closeup:
+  kind: plate
+  style: woodcut_green
+  prompt: >
+    Extreme close-up of a turbine's massive steel drive shaft running across the frame from left to right, a bolted
+    coupling in the middle, oil-dark metal, machined grooves catching the light. Printed with oxidized green.
+irena_fold:
+  kind: poses
+  style: woodcut
+  characters: [irena]
+  prompt: Medium shot of Irena from the waist up in the turbine hall, facing the viewer.
+  poses:
+    - standing upright, her right hand rising to her sternum, puzzled
+    - folded forward in pain, both hands pressed to her sternum, eyes shut
+hatch_wall:
+  kind: plate
+  style: woodcut_green
+  prompt: >
+    A riveted steel wall in a power station seen flat-on, as an elevation: a round pressure-chamber hatch standing open
+    in the middle (black inside), its heavy round door swung back on its hinge, pipes running along the wall above and
+    below. Printed with oxidized green.
+chamber_inside:
+  kind: plate
+  style: woodcut
+  prompt: >
+    Inside an empty cylindrical steel pressure chamber, looking along it in one-point perspective toward its small round
+    open hatch at the far end, where amber light from the hall comes in. Ribs and rivets ring the chamber; condensation
+    on the floor. Empty.
+tomasz_listen:
+  kind: cutout
+  style: woodcut
+  characters: [tomasz]
+  prompt: Close-up of Tomasz's face and shoulders, turned slightly toward the viewer, eyes wide, listening to his own voice coming from somewhere he has not been yet.
+composite_exploded:
+  kind: plate
+  style: engraving
+  characters: [composite]
+  prompt: >
+    An engraved technical plate: the Composite drawn as an exploded view, its body pulled apart into three regions that
+    float a little apart from each other (the left side with the human arm, the upper right with the mechanical arm and the
+    jaw-gear, the lower right with the strut leg), braided cables still stretched between the regions, fine dimension lines
+    and leader lines between them (no numbers or letters). Much of the paper left plain.
+cables_whip:
+  kind: plate
+  style: engraving
+  characters: [composite]
+  prompt: >
+    An engraved close-up: braided cables whipping out from the Composite's torso and clamping back around its own riveted
+    plates and ribs, holding its body together, motion lines engraved along the cables.
+cables_pov:
+  kind: plate
+  style: woodcut_green
+  prompt: >
+    Point of view in a dark turbine hall: thick braided cables lunging straight at the viewer out of the darkness, their
+    ends reaching for the camera, the nearest ones huge. Printed with oxidized green on the cables.
+floor_hatch:
+  kind: plate
+  style: woodcut_green
+  prompt: >
+    Looking straight down from above at a steel floor grating in a power station, with a square floor hatch thrown open
+    in the middle of the frame: a black square hole with the top rungs of a ladder going down into it, the heavy lid
+    swung back. Printed with oxidized green.
+three_top:
+  kind: cutout
+  style: woodcut
+  characters: [marek, irena, tomasz]
+  prompt: Marek, Irena and Tomasz seen from directly above, running in a tight group, only their heads, shoulders, coats and swinging arms visible from this angle.
+iron_spiral:
+  kind: plate
+  style: woodcut_green
+  prompt: >
+    Looking straight down a narrow iron spiral staircase that winds down into the darkness beneath a power station, the
+    steps fanning around a central pole at the centre of the frame, a faint amber light far below.
+piston_cylinder:
+  kind: cutout
+  style: engraving
+  prompt: An engraved technical drawing of an upright iron piston cylinder, cut away to show its empty bore, seen straight on, nothing else.
+piston_rod:
+  kind: cutout
+  style: engraving
+  prompt: An engraved technical drawing of a single piston head on a long connecting rod, upright, seen straight on, nothing else.
