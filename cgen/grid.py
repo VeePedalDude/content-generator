@@ -35,6 +35,8 @@ class Grid:
         s = str(spec).strip()
         if s.endswith("s"):
             return float(s[:-1])
+        if ":" not in s and "." in s:        # "117.5" typed on the command line: seconds
+            return float(s)
         if ":" in s:
             b, e = s.split(":", 1)
             return (int(b) - 1) * self.bar + float(e) * self.eighth

@@ -23,6 +23,7 @@ def test_grid_lands_on_whole_frames():
     assert g.frame("49") == 2496            # the doors
     assert g.frame("21:6") == 1040 + 24
     assert g.t(12.5) == 12.5                # plain numbers are seconds
+    assert g.t("117.5") == 117.5            # and so is a decimal typed as text
 
 
 def test_events_phase_and_pulse():
@@ -127,3 +128,12 @@ def test_import_hand_made_images(proj_copy, tmp_path):
     assert set(done) == {"lib/corridor", "lib/marek_run_front/2"} and file_name("ref/marek") == "ref_marek"
     cut = np.asarray(Image.open(store.path("lib/marek_run_front/2")))
     assert cut[0, 0, 3] == 0                      # grey ground keyed out
+
+
+def test_key_background_keeps_light_inside_subject():
+    from cgen.assets import key_background
+    im = Image.new("RGB", (120, 160), (236, 228, 212))                  # cream paper
+    im.paste((20, 18, 15), (30, 20, 90, 150))                          # dark coat
+    im.paste((236, 228, 212), (50, 40, 70, 60))                        # a pale face INSIDE the coat, same tone as the paper
+    a = np.asarray(key_background(im, trim=0, feather=0))[..., 3]
+    assert a[5, 5] == 0 and a[50, 60] == 255 and a[100, 60] == 255     # ground gone, face and coat kept

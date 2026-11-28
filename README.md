@@ -39,7 +39,10 @@ You don't need the API. Make the images in ChatGPT from a prompt sheet, save eac
 cgen import examples/anatomy -s A          # files named like ref_marek.png, corridor.png, marek_run_front_0.png
 ```
 
-Cut-outs that come back on a flat background are keyed automatically. Then `contact` and `render` as below.
+Cut-outs that come back on a flat background are keyed automatically: only ground connected to the border goes
+transparent, so a pale face inside a figure survives, and where a figure runs off the edge of its crop (a sleeve, a
+close-up's shoulders) it fades out instead of ending in a hard line. Small images (crops from a grid sheet) are
+upscaled to working size. That works, but one image per message at full size looks much sharper. Then `contact` and `render` as below.
 
 ## Make a section
 

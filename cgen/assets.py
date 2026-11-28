@@ -11,8 +11,9 @@ import json
 import time
 from pathlib import Path
 
+import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 from . import providers
 from .prompts import Request
@@ -104,13 +105,59 @@ def ensure_alpha(im: Image.Image, chroma=False) -> Image.Image:
     return Image.fromarray(out, "RGBA")
 
 
+def key_background(im: Image.Image, trim: int = 3, tol: float = 38.0, feather: float = 1.2) -> Image.Image:
+    """Cut a subject out of a flat paper/grey ground: only ground that is CONNECTED to the image border goes
+    transparent, so light areas inside the subject (a face, a highlight) survive. Trims a few px first, since
+    crops from a grid sheet often carry a sliver of gutter or panel line."""
+    im = im.convert("RGB")
+    a = np.asarray(im).astype(np.float32)
+    if trim:
+        a = a[trim:-trim, trim:-trim]
+    h, w = a.shape[:2]
+    # the ground is the brightest side's median: in a close-up the subject fills the other three sides
+    sides = [np.median(x, axis=0) for x in (a[0], a[-1], a[:, 0], a[:, -1])]
+    key = max(sides, key=lambda c: c.sum())
+    near = (np.sqrt(((a - key) ** 2).sum(-1)) < tol).astype(np.uint8)
+    n, lab = cv2.connectedComponents(near, connectivity=4)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    bg = np.isin(lab, list(edge)) & (near > 0)
+    alpha = (~bg).astype(np.float32)
+    alpha = cv2.morphologyEx(alpha, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))       # drop specks of paper grain
+    if feather:
+        alpha = cv2.GaussianBlur(alpha, (0, 0), feather)
+    # where the subject runs off the edge of the crop (a sleeve, a coat in a close-up), fade it out over 12% instead
+    # of leaving a hard straight cut that would show in the shot
+    # (not the top: a head cropped at the top of a close-up should leave frame, not dissolve)
+    for side, line in (("bottom", alpha[-1]), ("left", alpha[:, 0]), ("right", alpha[:, -1])):
+        if (line > 0.5).mean() > 0.15:
+            n = max(2, int(0.12 * (h if side in ("top", "bottom") else w)))
+            ramp = np.linspace(0, 1, n, dtype=np.float32) ** 1.5
+            if side == "top": alpha[:n] *= ramp[:, None]
+            elif side == "bottom": alpha[-n:] *= ramp[::-1, None]
+            elif side == "left": alpha[:, :n] *= ramp[None, :]
+            else: alpha[:, -n:] *= ramp[None, ::-1]
+    rgba = np.dstack([a, alpha * 255]).clip(0, 255).astype(np.uint8)
+    return Image.fromarray(rgba, "RGBA")
+
+
+def upscale(im: Image.Image, long_side: int) -> Image.Image:
+    """Enlarge small hand-made images to working size: Lanczos, then a light unsharp mask so the
+    hatching stays crisp. (A proper ML upscaler would do better; this keeps the pipeline dependency-free.)"""
+    w, h = im.size
+    k = long_side / max(w, h)
+    if k <= 1.05:
+        return im
+    big = im.resize((round(w * k), round(h * k)), Image.LANCZOS)
+    return big.filter(ImageFilter.UnsharpMask(radius=2.2, percent=60, threshold=2))
+
+
 def file_name(key: str) -> str:
     """The name a hand-made image goes by: lib/marek_run_front/2 -> marek_run_front_2, ref/marek -> ref_marek."""
     k = key[4:] if key.startswith("lib/") else key
     return k.replace("/", "_")
 
 
-def import_folder(store: "Store", reqs, folder, log=print):
+def import_folder(store: "Store", reqs, folder, log=print, upscale_to=True):
     """Take images made by hand (e.g. in ChatGPT) from a folder, named by file_name(), into the cache as if generated."""
     folder = Path(folder)
     have = {p.stem.lower(): p for p in folder.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")}
@@ -120,8 +167,12 @@ def import_folder(store: "Store", reqs, folder, log=print):
         if src is None:
             missing.append(file_name(req.key)); continue
         im = Image.open(src); im.load()
+        target = max(int(x) for x in req.size.split("x"))
         if req.kind in ("cutout", "poses"):
-            im = ensure_alpha(im, chroma=store.proj.image.get("cutout_mode") == "chroma")
+            has_alpha = im.mode in ("RGBA", "LA") and (np.asarray(im.convert("RGBA"))[..., 3] < 250).mean() > 0.02
+            im = im if has_alpha else key_background(im)
+        if upscale_to:
+            im = upscale(im, target)
         p = store._file(req)
         im.save(p)
         store._record(req, p, cached=False)
