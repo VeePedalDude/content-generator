@@ -1,0 +1,220 @@
+# Section A′ — "Continuation" (bars 361-415 of the film; local bars 1-55, 1:59.2). M07 = M01 in retrograde.
+# A run backwards, shot for shot, with one new camera position (bars 22-35, high and to the side) where Marek's run
+# and the Composite's conflicting limbs are one motion. The last frame cuts to A's first: the film loops.
+# After the film's centre the meter is 2+3+2+3+3, so every list uses the mirrored group downbeats.
+
+events:
+  falls:   {every: [1, 55, [0, 2, 5, 7, 10]]}
+  tubes:   {every: [1, 55, [0, 2, 5, 7, 10]]}
+  clock2:  {every: [12, 15, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]}
+  relays:  {every: [36, 41, [0, 1, 2, 5, 7, 10]]}
+  pistons: {every: [22, 35, [0, 7]]}
+  clock:   {every: [42, 47, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]}
+
+shots:
+  # ---------------------------------------------------------------- inside (bars 1-9, mirrors A 47-55)
+  - id: Ap01
+    bars: [1, 2]
+    style: woodcut
+    note: (mirrors A23) The block doors swing open; one runner now.
+    fx: [{snow: {count: 400, speed: 60, size: 3}}]
+    layers:
+      - {id: entrance, lib: block17_entrance}
+      - {id: left,  lib: door_leaf, x: 616, y: 658, height: 868, anchor: [0.236, 0.5], sx: [[0, 0.77], [0.2, 0.65], [0.35, 0.73], [0.55, 0.46], [0.75, 0.77], [1, 0.15]]}
+      - {id: right, lib: door_leaf, x: 1304, y: 658, height: 868, anchor: [0.236, 0.5], mirror: true, sx: [[0, 0.77], [0.2, 0.65], [0.35, 0.73], [0.55, 0.46], [0.75, 0.77], [1, 0.15]]}
+
+  - id: Ap02
+    bars: [3, 4]
+    style: woodcut
+    note: (mirrors A22) Block 17 in the snow; he runs toward us, in.
+    camera: {zoom: [[0, 1.05], [1, 1.0]]}
+    fx: [{snow: {count: 500, speed: 70, size: 3}}]
+    layers:
+      - {id: blocks, lib: block17}
+      - {id: marek, lib: marek_run_front, x: [[0, 1010], [1, 960]], y: [[0, 760], [1, 1020]], height: [[0, 190], [1, 560]], cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 6}}]}
+
+  - id: Ap03
+    bars: [7, 1]
+    style: woodcut
+    note: (mirrors A21) The light, closing.
+    camera: {zoom: [[0, 1.0], [1, 1.12, in]]}
+    fx: [{fade: {level: [[0, 1.0], [0.5, 1.0], [1, 0.0, in]], to: "#ffffff"}}]
+    layers:
+      - {id: light, lib: doors_burst}
+
+  - id: Ap04
+    bars: [8, 2]
+    style: woodcut
+    note: (mirrors A20) The crash-bar doors fall away behind him.
+    camera: {zoom: [[0, 1.95], [0.2, 1.7, linear], [1, 1.0, out]], shake: {events: falls, amp: 10}}
+    layers:
+      - {id: doors, lib: doors_double}
+
+  # ---------------------------------------------------------------- the door (bars 10-21, mirrors A 35-46)
+  - id: Ap05
+    bars: [10, 2]
+    style: woodcut
+    note: (mirrors A19) Marek, running. I have passed this door before.
+    camera: {shake: {events: falls, amp: 8}}
+    fx: [{flicker: {events: tubes, base: 0.82, amount: 0.28}}]
+    layers:
+      - {id: corridor, lib: corridor, blur: 3, tunnel: {speed: -0.4, factor: 2.0, origin: [960, 540]}}
+      - {id: marek, lib: marek_mcu, mirror: true, x: 960, y: 1130, height: 1160, cycle: {events: falls}, puppet: [{bob: {events: falls, amp: 18}}, {breathe: {events: falls, amp: 0.015}}]}
+
+  - id: Ap06
+    bars: [12, 2]
+    style: woodcut
+    note: (mirrors A18) The clock. Its second hand now jumps back two and forward one.
+    camera: {zoom: [[0, 1.1], [1, 1.05]]}
+    layers:
+      - {id: face, lib: clock_face, overscan: 1.06}
+      - {id: hand, lib: clock_second_hand, x: 960, y: 479, height: 985, anchor: [0.5, 0.74], tick: {events: clock2, steps: [-6, -6, 6]}}
+
+  - id: Ap07
+    bars: [14, 2]
+    style: woodcut
+    note: (mirrors A17) Under the clock.
+    camera: {zoom: [[0, 1.08], [1, 1.0]], shake: {events: falls, amp: 5}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
+    layers:
+      - {id: clock, lib: clock_low}
+      - {id: marek, lib: marek_mcu, mirror: true, x: 960, y: 1150, height: 1100, cycle: {events: falls}, puppet: [{bob: {events: falls, amp: 16}}]}
+
+  - id: Ap08
+    bars: [16, 3]
+    style: woodcut
+    note: (mirrors A16) The door and the clock, falling away.
+    camera: {zoom: [[0, 1.4], [1, 1.05]], y: [[0, -180], [1, -50]], shake: {events: falls, amp: 4}}
+    fx: [{flicker: {events: tubes, base: 0.88, amount: 0.18}}]
+    layers:
+      - {id: end, lib: corridor_end}
+
+  - id: Ap09
+    bars: [19, 3]
+    style: woodcut
+    note: (mirrors A15) The corridor, the camera backing away at his pace.
+    camera: {shake: {events: falls, amp: 5}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.22}}]
+    layers:
+      - {id: corridor, lib: corridor, tunnel: {speed: -0.32, factor: 2.0, origin: [960, 540]}}
+      - {id: marek, lib: marek_run_front, x: 960, y: 1000, height: 640, cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 12}}, {jitter: {amp: 1}}]}
+
+  # ---------------------------------------------------------------- the extra angle (bars 22-35, mirrors A 21-34)
+  - id: Ap10
+    bars: [22, 4]
+    style: woodcut
+    note: (mirrors A10-A14) The one new camera position in the film. High and to the side. One runner, seen from two sides.
+    camera: {zoom: [[0, 1.0], [1, 1.06]], shake: {events: falls, amp: 3}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
+    layers:
+      - {id: corridor, lib: corridor_high, tunnel: {speed: -0.18, factor: 1.6, origin: [1340, 260]}}
+      - {id: runner, lib: merged_run, x: 860, y: 900, height: 560, cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 8}}, {squash: {events: pistons, amp: 0.015}}]}
+
+  - id: Ap11
+    bars: [26, 4]
+    style: woodcut
+    note: (mirrors A12) The same angle, closer. The corridor behind is empty. There were never any silhouettes.
+    camera: {zoom: [[0, 1.25], [1, 1.4]], x: [[0, -120], [1, -160]], y: [[0, 80], [1, 110]], shake: {events: falls, amp: 4}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
+    layers:
+      - {id: corridor, lib: corridor_high, tunnel: {speed: -0.18, factor: 1.6, origin: [1340, 260]}}
+      - {id: runner, lib: merged_run, x: 860, y: 900, height: 560, cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 8}}, {squash: {events: pistons, amp: 0.015}}]}
+
+  - id: Ap12
+    bars: [30, 6]
+    style: woodcut
+    note: (mirrors A10-A11) Pull back up to the wide; the runner carries on beneath us.
+    camera: {zoom: [[0, 1.4], [1, 1.0, inout]], x: [[0, -160], [1, 0]], y: [[0, 110], [1, 0]], shake: {events: falls, amp: 3}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
+    layers:
+      - {id: corridor, lib: corridor_high, tunnel: {speed: -0.18, factor: 1.6, origin: [1340, 260]}}
+      - {id: runner, lib: merged_run, x: 860, y: 900, height: 560, cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 8}}, {squash: {events: pistons, amp: 0.015}}]}
+
+  # ---------------------------------------------------------------- the hand (bars 36-41, mirrors A 15-20)
+  - id: Ap13
+    bars: [36, 1]
+    style: woodcut
+    note: (mirrors A09) His hand. This time he does not close the fist.
+    camera: {shake: {events: falls, amp: 8}}
+    layers:
+      - {id: bg, lib: corridor_soft, blur: 14, tunnel: {speed: -0.3}}
+      - {id: hand, lib: marek_hand, x: 1060, y: 560, height: 1150, anchor: [0.5, 0.5], keys: [["36:0", 1], ["36:6", 0]], puppet: [{bob: {events: falls, amp: 14}}]}
+
+  - id: Ap14
+    bars: [37, 3]
+    style: woodcut
+    note: (mirrors A08) The extra joint, ticking. My hand. I would not swear to it.
+    camera: {shake: {events: falls, amp: 8}, drift: 6}
+    layers:
+      - {id: bg, lib: corridor_soft, blur: 14, tunnel: {speed: -0.3}}
+      - {id: hand, lib: marek_hand, x: 1060, y: 560, height: 1150, anchor: [0.5, 0.5], cycle: {events: relays, per_step: 2, order: [0, 1]}, puppet: [{bob: {events: falls, amp: 14}}]}
+
+  - id: Ap15
+    bars: [40, 2]
+    style: woodcut
+    note: (mirrors A07) Alongside him, the wall sliding past the other way.
+    camera: {shake: {events: falls, amp: 3}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
+    layers:
+      - {id: wall, lib: corridor_side, fit: none, height: 1080, anchor: [0, 0], x: 0, y: 0, scroll: {x: -520}}
+      - {id: marek, lib: marek_run_side, mirror: true, x: 1020, y: 1010, height: 760, cycle: {events: falls, per_step: 4}, puppet: [{bob: {events: falls, amp: 10}}]}
+
+  # ---------------------------------------------------------------- the clock (bars 42-47, mirrors A 9-14)
+  - id: Ap16
+    bars: [42, 2]
+    style: woodcut
+    note: (mirrors A06) Low under the clock. The footsteps behind are his own, half a beat late.
+    camera: {zoom: [[0, 1.08], [1, 1.0]], shake: {events: falls, amp: 5}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.2}}]
+    layers:
+      - {id: clock, lib: clock_low}
+      - {id: marek, lib: marek_run_back, x: 960, y: [[0, 2300], [1, 1500]], height: [[0, 1500], [1, 900]], cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 14}}]}
+
+  - id: Ap17
+    bars: [44, 2]
+    style: woodcut
+    note: (mirrors A05) The clock face. Back two, forward one.
+    camera: {zoom: [[0, 1.05], [1, 1.0]]}
+    layers:
+      - {id: face, lib: clock_face, overscan: 1.06}
+      - {id: hand, lib: clock_second_hand, x: 960, y: 479, height: 985, anchor: [0.5, 0.74], tick: {events: clock, steps: [-6, -6, 6]}}
+
+  - id: Ap18
+    bars: [46, 2]
+    style: woodcut
+    note: (mirrors A04) The door and the clock, pulling back. When I slow, they slow.
+    camera: {zoom: [[0, 1.3], [1, 1.0]], y: [[0, -150], [1, -40]], shake: {events: falls, amp: 4}}
+    fx: [{flicker: {events: tubes, base: 0.88, amount: 0.18}}]
+    layers:
+      - {id: end, lib: corridor_end}
+
+  # ---------------------------------------------------------------- the opening frame (bars 48-55, mirrors A 1-8)
+  - id: Ap19
+    bars: [48, 2]
+    style: woodcut
+    note: (mirrors A03) Marek, eyes forward.
+    camera: {shake: {events: falls, amp: 7}}
+    fx: [{flicker: {events: tubes, base: 0.84, amount: 0.25}}]
+    layers:
+      - {id: corridor, lib: corridor, blur: 3, tunnel: {speed: -0.32, factor: 2.0, origin: [960, 540]}}
+      - {id: marek, lib: marek_mcu, x: 960, y: 1130, height: 1160, cycle: {events: falls, per_step: 1}, puppet: [{bob: {events: falls, amp: 16}}, {breathe: {events: falls, amp: 0.012}}]}
+
+  - id: Ap20
+    bars: [50, 2]
+    style: woodcut
+    note: (mirrors A02) Over his shoulder, the corridor ahead just as long.
+    camera: {shake: {events: falls, amp: 6}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.22}}]
+    layers:
+      - {id: corridor, lib: corridor, tunnel: {speed: 0.32, factor: 2.0, origin: [960, 540]}}
+      - {id: marek, lib: marek_run_back, mirror: true, x: 1360, y: 1360, height: 1150, parallax: 0.3, cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 18}}]}
+
+  - id: Ap21
+    bars: [52, 4]
+    style: woodcut
+    note: (mirrors A01) The camera settles into the exact composition of A's first frame. I cannot remember when I began. Cut to A.
+    camera: {shake: {events: falls, amp: 5}}
+    fx: [{flicker: {events: tubes, base: 0.86, amount: 0.22}}]
+    layers:
+      - {id: corridor, lib: corridor, tunnel: {speed: -0.32, factor: 2.0, origin: [960, 540]}}
+      - {id: marek, lib: marek_run_front, x: 960, y: 1000, height: 640, cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 12}}, {jitter: {amp: 1}}]}

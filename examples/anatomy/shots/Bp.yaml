@@ -1,0 +1,179 @@
+# Section B′ — "The Individual" (bars 306-360 of the film; local bars 1-55, 1:59.2). M06 = M02 in retrograde,
+# its three voices re-orchestrated into unison. B run backwards, shot for shot. Marek and Irena run in one rhythm
+# (both on falls); Tomasz is in no frame from here on, though he still narrates.
+# After the film's centre the meter is 2+3+2+3+3, so every list uses the mirrored group downbeats.
+
+events:
+  falls:    {every: [1, 55, [0, 2, 5, 7, 10]]}
+  pulse:    {every: [1, 4, [0, 2, 5, 7, 10]]}
+  pistons2: {every: [16, 17, [0, 7]]}
+  lung:     {every: [18, 20, [0, 2, 5, 7, 10]]}
+  counting: {every: [21, 23, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]}
+  pistons:  {every: [21, 27, [0, 7]]}
+
+shots:
+  # ---------------------------------------------------------------- the rail yard, back (bars 1-15, mirrors B 41-55)
+  - id: Bp01
+    bars: [1, 4]
+    style: woodcut
+    note: (mirrors B17) Irena's pulse on the run. Their footsteps have become one sound.
+    camera: {shake: {events: falls, amp: 9}, drift: 6}
+    fx: [{glow: {events: pulse, amount: 0.25, decay: 10, color: "#D9A441"}}]
+    layers:
+      - {id: bg, lib: corridor_soft, mirror: true, blur: 14, opacity: 0.6}
+      - {id: wrist, lib: irena_wrist, mirror: true, x: 960, y: 540, height: 1100, anchor: [0.5, 0.5], puppet: [{squash: {events: pulse, amp: 0.012, decay: 14}}, {bob: {events: falls, amp: 12}}]}
+
+  - id: Bp02
+    bars: [5, 4]
+    style: woodcut
+    note: (mirrors B16) Back across the valley, two figures, in step.
+    camera: {zoom: [[0, 1.04], [1, 1.0]]}
+    fx: [{snow: {count: 250, speed: 40, size: 2}}]
+    layers:
+      - {id: valley, lib: valley, y: 310}
+      - {id: irena, lib: irena_run_side, x: [[0, 1180], [1, 220, linear]], y: 905, height: 160, cycle: {events: falls, per_step: 4}}
+      - {id: marek, lib: marek_run_side, x: [[0, 1250], [1, 290, linear]], y: 910, height: 175, cycle: {events: falls, per_step: 4}}
+
+  - id: Bp03
+    bars: [9, 4]
+    style: woodcut
+    note: (mirrors B15) Down the tracks toward the settlement, the camera backing away in front of them. Two, not three.
+    camera: {shake: {events: falls, amp: 4}}
+    fx: [{snow: {count: 350, speed: 60, size: 3}}]
+    layers:
+      - {id: yard, lib: rail_yard, mirror: true, y: 782, tunnel: {speed: -0.22, factor: 1.6, origin: [853, 420]}}
+      - {id: irena, lib: irena_run_front, x: 1180, y: 960, height: 540, cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 9}}]}
+      - {id: marek, lib: marek_run_front, x: 760, y: 1000, height: 590, cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 9}}]}
+
+  - id: Bp04
+    bars: [13, 1]
+    style: woodcut
+    note: (mirrors B14b) Shadows two flights below. Fewer now.
+    camera: {zoom: [[0, 1.1], [1, 1.0]], shake: {events: falls, amp: 6}}
+    layers:
+      - {id: shadows, lib: stair_shadows, mirror: true, y: [[0, 470], [1, 600]], puppet: [{jitter: {amp: 2}}]}
+
+  - id: Bp05
+    bars: [14, 2]
+    style: woodcut
+    note: (mirrors B14) The stairwell, turning back.
+    camera: {rot: [[0, -18], [1, 0, linear]], zoom: [[0, 1.12], [1, 1.0]], shake: {events: falls, amp: 3}}
+    layers:
+      - {id: well, lib: stairwell_down, overscan: 1.45}
+
+  # ---------------------------------------------------------------- formation (bars 16-27, mirrors B 29-40)
+  - id: Bp06
+    bars: [16, 2]
+    style: engraving
+    note: (mirrors B13) The jaw and the gear, starting again.
+    camera: {zoom: [[0, 1.02], [1, 1.0]]}
+    layers:
+      - {id: jaw, lib: jaw_gear, puppet: [{squash: {events: pistons2, amp: 0.015, decay: 8}}]}
+
+  - id: Bp07
+    bars: [18, 3]
+    style: engraving
+    note: (mirrors B12) The lung, slowing to one rhythm.
+    camera: {zoom: [[0, 1.04], [1, 1.0]]}
+    layers:
+      - {id: paper, lib: workshop, opacity: 0.35}
+      - {id: lung, lib: roundel_lung, x: 960, y: 540, height: 1000, anchor: [0.5, 0.5], puppet: [{squash: {events: lung, amp: 0.04, decay: 10}}, {breathe: {events: lung, amp: 0.02, decay: 6}}]}
+
+  - id: Bp08
+    bars: [21, 3]
+    style: engraving
+    note: (mirrors B11) Its hands count back along the cable.
+    camera: {zoom: [[0, 1.08], [1, 1.0]], shake: {events: counting, amp: 1.5, decay: 20}}
+    layers:
+      - {id: hands, lib: cable_hands, mirror: true, puppet: [{flash: {events: counting, amount: 0.06, decay: 14}}]}
+
+  - id: Bp09
+    bars: [24, 4]
+    style: engraving
+    note: (mirrors B10) The workshop. Pieces arriving from different directions, agreeing to be one direction.
+    camera: {zoom: [[0, 1.05], [1, 1.12]]}
+    layers:
+      - {id: shop, lib: workshop_forming, puppet: [{squash: {events: pistons, amp: 0.012}}, {warp: {amp: 2, freq: 1.0, speed: 0.4}}]}
+
+  # ---------------------------------------------------------------- the photograph (bars 28-39, mirrors B 17-28)
+  - id: Bp10
+    bars: [28, 3]
+    style: woodcut
+    note: (mirrors B09) Two faces where there were three. Tomasz's place stays dark.
+    layers:
+      - {id: dark, lib: wallpaper, opacity: 0.25}
+      - {id: marek, lib: marek_cu, x: 1590, y: 1100, height: 900, puppet: [{breathe: {rate: 0.21, amp: 0.01}}]}
+      - {id: irena, lib: irena_cu, x: 960, y: 1100, height: 900, puppet: [{breathe: {rate: 0.23, amp: 0.01}}], from: "28:7"}
+
+  - id: Bp11
+    bars: [31, 3]
+    style: woodcut
+    note: (mirrors B08) The photograph. One person, too many hands.
+    camera: {zoom: [[0, 1.1], [1, 1.0]]}
+    layers:
+      - {id: photo, lib: photograph_one, fit: contain, scale: 0.96}
+
+  - id: Bp12
+    bars: [34, 3]
+    style: woodcut
+    note: (mirrors B07) Irena lowers the frame. There have only ever been two.
+    camera: {zoom: [[0, 1.06], [1, 1.0]]}
+    layers:
+      - {id: wall, lib: wallpaper}
+      - {id: irena, lib: irena_frame, x: 960, y: 1100, height: 1080, keys: [["34:0", 1], ["35:7", 0]], puppet: [{breathe: {rate: 0.25, amp: 0.008}}]}
+
+  - id: Bp13
+    bars: [37, 3]
+    style: woodcut
+    note: (mirrors B06) The dresser, pulling back.
+    camera: {zoom: [[0, 1.18], [1, 1.0]], y: [[0, -30], [1, 0]]}
+    layers:
+      - {id: dresser, lib: dresser}
+
+  # ---------------------------------------------------------------- the stairwell (bars 40-47, mirrors B 9-16)
+  - id: Bp14
+    bars: [40, 3]
+    style: woodcut
+    note: (mirrors B05) The landing. The doors are gone; only empty frames.
+    layers:
+      - {id: landing, lib: landing_frames, fit: none, height: 1080, anchor: [0, 0], x: 0, y: 0, scroll: {x: -260, mirror: true}}
+
+  - id: Bp15
+    bars: [43, 3]
+    style: woodcut
+    note: (mirrors B04) Down the same stairwell, the spiral turning back.
+    camera: {rot: [[0, 40], [1, 0, linear]], zoom: [[0, 1.25], [1, 1.0]], shake: {events: falls, amp: 3}}
+    layers:
+      - {id: well, lib: stairwell_up, overscan: 1.45}
+
+  - id: Bp16
+    bars: [46, 2]
+    style: woodcut
+    note: (mirrors B03) Out of the block entrance, two of them, toward us.
+    fx: [{snow: {count: 300, speed: 50, size: 3}}]
+    layers:
+      - {id: entrance, lib: block17_entrance}
+      - {id: irena, lib: irena_run_front, x: 1010, y: [[0, 760], [1, 1100]], height: [[0, 280], [1, 640]], cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 6}}]}
+      - {id: marek, lib: marek_run_front, x: 900, y: [[0, 780], [1, 1150]], height: [[0, 300], [1, 680]], cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 6}}]}
+
+  # ---------------------------------------------------------------- blocks in fog (bars 48-55, mirrors B 1-8)
+  - id: Bp17
+    bars: [48, 3]
+    style: woodcut
+    note: (mirrors B02) Alongside them, the other way. In step, they drift together into one figure and apart again.
+    layers:
+      - {id: wall, lib: block_side, fit: none, height: 1080, anchor: [0, 0], x: 0, y: 0, scroll: {x: -380, mirror: true}}
+      - {id: irena, lib: irena_run_side, mirror: true, x: [[0, 760], [0.5, 960], [1, 760]], y: 1010, height: 600, cycle: {events: falls, per_step: 4}, puppet: [{bob: {events: falls, amp: 8}}]}
+      - {id: marek, lib: marek_run_side, mirror: true, x: [[0, 1160], [0.5, 960], [1, 1160]], y: 1020, height: 640, cycle: {events: falls, per_step: 4}, puppet: [{bob: {events: falls, amp: 8}}]}
+
+  - id: Bp18
+    bars: [51, 5]
+    style: woodcut
+    note: (mirrors B01) Into the fog, away from us. Two, then one silhouette, then two. In through the door marked 17.
+    camera: {zoom: [[0, 1.08], [1, 1.0]]}
+    caption: {text: "SETTLEMENT 17 · POP. 1", from: "52", until: "54", style: typewriter, pos: [96, 1000]}
+    fx: [{snow: {count: 300, speed: 40, size: 2.5, opacity: 0.7}}]
+    layers:
+      - {id: blocks, lib: blocks_fog, y: [[0, -40], [1, 160]]}
+      - {id: a, lib: marek_run_back, x: [[0, 860], [0.4, 960], [0.6, 960], [1, 880]], y: [[0, 970], [1, 860]], height: [[0, 340], [1, 230]], opacity: 0.85, cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 4}}]}
+      - {id: b, lib: marek_run_back, mirror: true, x: [[0, 1060], [0.4, 960], [0.6, 960], [1, 1040]], y: [[0, 970], [1, 860]], height: [[0, 340], [1, 230]], opacity: 0.85, cycle: {events: falls, per_step: 2}, puppet: [{bob: {events: falls, amp: 4}}]}
