@@ -129,6 +129,8 @@ def main(argv=None):
             audio = a.audio or proj.sections[s].audio
             if audio and (root / audio).exists():
                 final = out.with_name(out.stem.replace("_picture", "") + ".mp4")
+                if final == out:                             # --out without "_picture" in it: never mux onto the input
+                    final = out.with_name(out.stem + "_av.mp4")
                 R.mux(out, root / audio, final)
                 print(f"muxed: {final}")
     return 0
