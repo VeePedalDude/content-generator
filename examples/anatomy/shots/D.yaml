@@ -5,7 +5,6 @@
 
 events:
   breath:  {every: [25, 27, [0, 6]]}       # Tomasz stopped, chest heaving
-  breath2: {every: [59, 61, [0, 6]]}
 
 shots:
   # ---------------------------------------------------------------- down (bars 1-12)
@@ -47,13 +46,12 @@ shots:
 
   - id: D05
     bars: [16, 3]
-    style: engraving
+    style: woodcut
     note: The reverse, framed as its mirror. The Composite sees three figures.
     camera: {zoom: [[0, 1.0], [1, 1.05]]}
     layers:
-      - {id: across, lib: chamber_across, mirror: true}
-      - {id: them, lib: three_front, x: 540, y: 600, height: 230}
-      - {id: it, lib: composite_back, x: 1420, y: 1400, height: 1250, blur: 8, puppet: [{sway: {amp: 0.6, freq: 0.3}}]}
+      - {id: them_bg, lib: three_front, blur: 40, opacity: 0.55}
+      - {id: them, lib: three_front, fit: contain}
 
   - id: D06
     bars: [19, 3]
@@ -70,8 +68,7 @@ shots:
     note: The Composite, the same framing, mirrored.
     camera: {zoom: [[0, 1.0], [1, 1.06]]}
     layers:
-      - {id: bg, lib: chamber_across, mirror: true, blur: 14, opacity: 0.5}
-      - {id: it, lib: composite_cu, x: 960, y: 1120, height: 1100, puppet: [{warp: {amp: 3, freq: 1.5, speed: 0.6}}]}
+      - {id: it, lib: composite_cu, puppet: [{warp: {amp: 3, freq: 1.5, speed: 0.6}}]}
 
   # ---------------------------------------------------------------- Tomasz stops (bars 25-34)
   - id: D08
@@ -79,8 +76,8 @@ shots:
     style: woodcut
     note: Tomasz stops on a landing.
     layers:
-      - {id: landing, lib: landing, blur: 4}
-      - {id: tomasz, lib: tomasz_stop, x: 960, y: 1120, height: 1080, puppet: [{breathe: {events: breath, amp: 0.018, decay: 3}}]}
+      - {id: tomasz_bg, lib: tomasz_stop, blur: 40, opacity: 0.55}
+      - {id: tomasz, lib: tomasz_stop, fit: contain, puppet: [{breathe: {events: breath, amp: 0.018, decay: 3}}]}
 
   - id: D09
     bars: [28, 3]
@@ -89,17 +86,18 @@ shots:
     camera: {zoom: [[0, 1.0], [1, 1.08]]}
     layers:
       - {id: chamber, lib: chamber_wide}
-      - {id: tomasz, lib: tomasz_stop, x: 620, y: 700, height: 170}
+      - {id: tomasz, lib: tomasz_run_side, x: 620, y: 700, height: 180, keys: [["1", 0]]}
       - {id: marek, lib: marek_run_side, x: [[0, 760], [1, 1500, linear]], y: 760, height: 200, cycle: {events: falls, per_step: 4}, puppet: [{bob: {events: falls, amp: 3}}]}
       - {id: irena, lib: irena_run_side, x: [[0, 700], [1, 1420, linear]], y: 760, height: 190, cycle: {events: falls_i, per_step: 4}, puppet: [{bob: {events: falls_i, amp: 3}}]}
 
   - id: D10
     bars: [31, 2]
     style: woodcut
-    note: His feet are still. His footsteps carry on without him (sound only; the frame only flinches).
+    note: His feet are still (the same legs D20 sets running). His footsteps carry on without him (sound only; the frame only flinches).
     camera: {zoom: [[0, 1.0], [1, 1.04]], shake: {events: falls_t, amp: 2, decay: 12}}
     layers:
-      - {id: feet, lib: feet_still}
+      - {id: step, lib: landing, blur: 6}
+      - {id: legs, lib: tomasz_run_side, x: 960, y: 1300, height: 2600, keys: [["1", 0]]}
 
   - id: D11
     bars: [33, 2]
@@ -116,7 +114,7 @@ shots:
     note: Marek hears Irena's thought a bar before she says it.
     camera: {zoom: [[0, 1.0], [1, 1.08]]}
     layers:
-      - {id: bg, lib: chamber_wide, blur: 14, opacity: 0.7}
+      - {id: bg, lib: chamber_mirror, blur: 14, opacity: 0.7}
       - {id: marek, lib: marek_mcu, x: 960, y: 1120, height: 1100, keys: [["1", 0]], puppet: [{breathe: {rate: 0.3, amp: 0.006}}]}
 
   - id: D13
@@ -124,8 +122,8 @@ shots:
     style: woodcut
     note: Irena says it aloud, the same words.
     layers:
-      - {id: bg, lib: chamber_wide, blur: 14, opacity: 0.7}
-      - {id: irena, lib: irena_speak, x: 960, y: 1120, height: 1100, puppet: [{breathe: {rate: 0.3, amp: 0.006}}]}
+      - {id: bg, lib: irena_speak, blur: 40, opacity: 0.55}
+      - {id: irena, lib: irena_speak, fit: contain, puppet: [{breathe: {rate: 0.3, amp: 0.006}}]}
 
   - id: D14
     bars: [41, 2]
@@ -133,8 +131,7 @@ shots:
     note: Marek and the Composite, together, the same line. Split down the middle.
     layers:
       - {id: marek, lib: marek_mcu, x: 480, y: 1100, height: 1000, clip: [0, 0, 950, 1080], keys: [["1", 1]]}
-      - {id: paper, lib: eng_corridor, clip: [970, 0, 1920, 1080], opacity: 0.55}
-      - {id: it, lib: composite_cu, x: 1440, y: 1100, height: 1000, clip: [970, 0, 1920, 1080]}
+      - {id: it, lib: composite_cu, fit: none, anchor: [0.5, 0.5], x: 1440, y: 540, height: 1080, clip: [970, 0, 1920, 1080]}
 
   # ---------------------------------------------------------------- the centre of the film (bar 43): 2.0 s of silence
   - id: D15
@@ -143,7 +140,7 @@ shots:
     hold: true
     note: Locked off, perfectly symmetrical. The humans on the left stair, the Composite on the right. Nothing moves.
     layers:
-      - {id: centre, lib: chamber_symmetry}
+      - {id: centre, lib: chamber_symmetry, fit: contain}
 
   # ================================================================ the mirror: bars 44-85 retrace bars 1-42
   - id: D16
@@ -151,8 +148,7 @@ shots:
     style: woodcut
     note: (mirrors D14) The split again, sides swapped. Running resumes; no one decided it.
     layers:
-      - {id: paper, lib: eng_corridor, clip: [0, 0, 950, 1080], opacity: 0.55}
-      - {id: it, lib: composite_cu, x: 480, y: 1100, height: 1000, clip: [0, 0, 950, 1080], mirror: true}
+      - {id: it, lib: composite_cu, fit: none, anchor: [0.5, 0.5], x: 480, y: 540, height: 1080, clip: [0, 0, 950, 1080], mirror: true}
       - {id: marek, lib: marek_mcu, x: 1440, y: 1100, height: 1000, clip: [970, 0, 1920, 1080], mirror: true, keys: [["1", 1]]}
 
   - id: D17
@@ -160,8 +156,8 @@ shots:
     style: woodcut
     note: (mirrors D13) Irena, turned the other way.
     layers:
-      - {id: bg, lib: chamber_wide, mirror: true, blur: 14, opacity: 0.7}
-      - {id: irena, lib: irena_speak, mirror: true, x: 960, y: 1120, height: 1100, puppet: [{breathe: {rate: 0.3, amp: 0.006}}]}
+      - {id: bg, lib: irena_speak, mirror: true, blur: 40, opacity: 0.55}
+      - {id: irena, lib: irena_speak, mirror: true, fit: contain, puppet: [{breathe: {rate: 0.3, amp: 0.006}}]}
 
   - id: D18
     bars: [49, 3]
@@ -169,7 +165,7 @@ shots:
     note: (mirrors D12) Marek. It moves again, so I move again.
     camera: {zoom: [[0, 1.08], [1, 1.0]]}
     layers:
-      - {id: bg, lib: chamber_wide, mirror: true, blur: 14, opacity: 0.7}
+      - {id: bg, lib: chamber_mirror, mirror: true, blur: 14, opacity: 0.7}
       - {id: marek, lib: marek_mcu, mirror: true, x: 960, y: 1120, height: 1100, cycle: {events: falls, per_step: 6}, puppet: [{bob: {events: falls, amp: 4}}]}
 
   # ---------------------------------------------------------------- Tomasz runs (bars 52-61)
@@ -204,10 +200,10 @@ shots:
   - id: D22
     bars: [59, 3]
     style: woodcut
-    note: (mirrors D08) Tomasz runs again; his outline has started to share strokes with the rail.
+    note: (mirrors D08) Tomasz runs again, a step behind, bent to the rail.
     camera: {x: [[0, -40], [1, 40, linear]], zoom: 1.08, shake: {events: falls_t, amp: 3}}
     layers:
-      - {id: rail, lib: tomasz_rail, puppet: [{breathe: {events: breath2, amp: 0.008, decay: 3}}]}
+      - {id: rail, lib: three_rail, puppet: [{bob: {events: falls_t, amp: 4}}]}
 
   # ---------------------------------------------------------------- two sides again, each view turned (bars 62-73)
   - id: D23
@@ -216,8 +212,7 @@ shots:
     note: (mirrors D07) The Composite, turned. It has my reasons.
     camera: {zoom: [[0, 1.06], [1, 1.0]]}
     layers:
-      - {id: bg, lib: chamber_across, blur: 14, opacity: 0.5}
-      - {id: it, lib: composite_cu, mirror: true, x: 960, y: 1120, height: 1100, puppet: [{warp: {amp: 3, freq: 1.5, speed: 0.6}}]}
+      - {id: it, lib: composite_cu, mirror: true, puppet: [{warp: {amp: 3, freq: 1.5, speed: 0.6}}]}
 
   - id: D24
     bars: [65, 3]
@@ -230,13 +225,12 @@ shots:
 
   - id: D25
     bars: [68, 3]
-    style: engraving
+    style: woodcut
     note: (mirrors D05) Its view of them, flipped.
     camera: {zoom: [[0, 1.05], [1, 1.0]]}
     layers:
-      - {id: across, lib: chamber_across}
-      - {id: them, lib: three_front, mirror: true, x: 1380, y: 600, height: 230}
-      - {id: it, lib: composite_back, mirror: true, x: 500, y: 1400, height: 1250, blur: 8, puppet: [{sway: {amp: 0.6, freq: 0.3}}]}
+      - {id: them_bg, lib: three_front, mirror: true, blur: 40, opacity: 0.55}
+      - {id: them, lib: three_front, mirror: true, fit: contain}
 
   - id: D26
     bars: [71, 3]

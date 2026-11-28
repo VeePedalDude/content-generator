@@ -529,34 +529,22 @@ landing:
     A small concrete landing on the chamber wall between two flights: the flight above coming down from the left, the flight
     below dropping away to the right, a worn iron rail running along the open edge, the void beyond. No people.
 three_front:
-  kind: cutout
+  kind: plate
   style: woodcut
   characters: [marek, irena, tomasz]
   prompt: Marek, Irena and Tomasz standing together on a stair, full bodies, facing the viewer, gaunt and breathless, all three staring at something across a great distance.
-composite_back:
-  kind: cutout
-  style: engraving
-  characters: [composite]
-  prompt: The Composite seen from behind, from the waist up, head and shoulders and the backs of its three arms, looking away from the viewer.
 composite_cu:
-  kind: cutout
+  kind: plate
   style: engraving
   characters: [composite]
   prompt: Close-up of the Composite's head and shoulders, facing the viewer, the human jaw meeting the toothed gear, very still, studying something far away.
 tomasz_stop:
-  kind: cutout
-  style: woodcut
-  characters: [tomasz]
-  prompt: Medium shot of Tomasz from the knees up, standing still on a landing, one hand on an iron rail, chest heaving, looking down at nothing, the others gone.
-feet_still:
   kind: plate
   style: woodcut
   characters: [tomasz]
-  prompt: >
-    Close-up of Tomasz's two heavy worn boots planted side by side on a concrete step, completely still, the hem of his coat
-    above them, dust settling around them.
+  prompt: Medium shot of Tomasz from the knees up, standing still on a landing, one hand on an iron rail, chest heaving, looking down at nothing, the others gone.
 irena_speak:
-  kind: cutout
+  kind: plate
   style: woodcut
   characters: [irena]
   prompt: Close-up of Irena's face and shoulders, turned slightly to the left, lips parted as she says something aloud, eyes on someone just beside the viewer.
@@ -569,17 +557,22 @@ chamber_symmetry:
     facing each other across the void. On the left stair, Marek, Irena and Tomasz stand small and still, facing right. On the
     right stair, the Composite stands small and still, facing left, the same size and the same pose as their mirror image.
     The Composite is drawn in fine sepia engraved line; the three are cut in black woodcut. Locked, silent, nothing moves.
-tomasz_rail:
-  kind: plate
-  style: woodcut
-  characters: [tomasz]
-  prompt: >
-    Tomasz running down a flight of stairs, seen side-on, beside a long iron stair rail: his outline is beginning to share
-    strokes with the rail, the same carved lines running out of his back, arm and coat into the rail and its posts, so it is
-    hard to say where he ends and the rail begins.
 hatch_below:
   kind: plate
   style: woodcut_green
   prompt: >
     Looking straight up an iron ladder from below at an open square floor hatch in a steel ceiling, the heavy lid swung back,
     amber light from the turbine hall pouring down through it. The ladder rungs converge on the hatch at the centre of the frame.
+chamber_mirror:
+  kind: plate
+  style: woodcut
+  prompt: >
+    The chamber seen flat-on and perfectly symmetrical about a central iron ladder: flights of stairs cross in great X shapes
+    on both halves of the curved wall, amber lamps placed in mirror pairs. No people.
+three_rail:
+  kind: plate
+  style: woodcut
+  characters: [marek, irena, tomasz]
+  prompt: >
+    Marek, Irena and Tomasz climbing a flight of stairs beside a long iron rail, seen side-on, Marek leading and Tomasz a step
+    behind, bent low, his coat and arm close against the rail.
