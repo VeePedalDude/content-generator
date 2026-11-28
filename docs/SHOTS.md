@@ -114,6 +114,7 @@ gen:
 | `clip: [x0, y0, x1, y1]` | show the layer only inside this screen rectangle (split screens) |
 | `on_events: {events: downbeats, parity: 0}` | show the layer only on alternate events: two layers with parity 0 and 1 make an intercut |
 | `reveal: [[0, 0], [0.4, 1]]`, `reveal_mode: passes` | show the image progressively: `scan`, `radial` or `passes` (engraved in bands) |
+| `depth: {x: [[0, -0.01], [1, 0.01]], y: 0, zoom: [[0, 0], [1, 0.06]]}` | 2.5D parallax from one still: near pixels shift by x/y (fractions of the image size, at the nearest depth) and magnify by zoom; far pixels barely move. Uses the depth map `enhance/enhance.py` made (imported next to the asset); without one, a ramp (top far, bottom near) stands in. Keep it small (0.005-0.03) |
 | `flicker: {events, base, amount, decay}` | this layer's brightness pulses on events |
 
 ### Puppet ops (`puppet: [...]`)

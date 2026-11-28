@@ -217,3 +217,45 @@ def test_event_union_with_shifts(tmp_path):
     proj = P.load(d); proj.current = "S"
     g = proj.grid
     assert proj.events("st").times == pytest.approx([g.t("1:1"), g.t("1:4"), g.t("2:12"), g.t("3:1")])
+
+
+def test_depth_warp_moves_near_more_than_far():
+    from cgen.compositor import _depth_warp
+    h, w = 64, 128
+    src = np.zeros((h, w, 4), np.uint8); src[..., 3] = 255
+    src[:, ::8, :3] = 255                                          # vertical stripes
+    d = np.zeros((h, w), np.float32); d[h // 2:] = 1.0             # bottom half near, top half far
+    out = _depth_warp(src, d, 0.05, 0, 0)
+    assert np.array_equal(out[: h // 2 - 2], src[: h // 2 - 2])    # far: unmoved
+    assert not np.array_equal(out[h // 2 + 2:], src[h // 2 + 2:])  # near: shifted
+    assert out[..., 3].min() == 255                                # opaque plate: edges stretch, no holes
+
+
+def test_pack_enhance_mock_import_with_depth(tmp_path):
+    import zipfile, sys as _s
+    root = Path(__file__).resolve().parent.parent
+    _s.path.insert(0, str(root / "enhance"))
+    import enhance
+    # a tiny hand-made set: one plate, one cut-out on paper
+    inc = tmp_path / "incoming"; inc.mkdir()
+    Image.new("RGB", (120, 80), (200, 190, 170)).save(inc / "hall.png")
+    fig = Image.new("RGB", (60, 90), (236, 228, 210)); fig.paste((20, 20, 20), (20, 10, 40, 80)); fig.save(inc / "man.png")
+    from cgen.prompts import Request
+    from cgen.assets import pack_folder
+    reqs = [Request("lib/hall", "plate", "x", "1536x1024", False, [], 0), Request("lib/man", "cutout", "x", "1024x1536", True, [], 0)]
+    z = tmp_path / "pack.zip"
+    kinds, missing = pack_folder(reqs, [inc], z, log=lambda *a: None)
+    assert kinds == {"hall": "plate", "man": "cutout"} and not missing
+    out = tmp_path / "enh"
+    rep = enhance.main([str(z), str(out), "--mock"])
+    assert rep["hall"]["did"] == ["upscaled", "depth"] and rep["man"]["did"] == ["upscaled", "cut out", "depth"]
+    assert Image.open(out / "man.png").mode == "RGBA" and Image.open(out / "hall.png").size == (480, 320)
+    assert (out / "hall.depth.png").exists()
+
+
+def test_colab_notebook_carries_current_enhance_py():
+    import json as _j
+    root = Path(__file__).resolve().parent.parent / "enhance"
+    nb = _j.loads((root / "enhance_colab.ipynb").read_text())
+    embedded = "".join(c["source"] for c in nb["cells"] if "%%writefile enhance.py" in "".join(c["source"]))
+    assert embedded.split("\n", 1)[1] == (root / "enhance.py").read_text(), "regenerate enhance_colab.ipynb"

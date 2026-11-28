@@ -1,0 +1,6 @@
+# enhance.py (torch is installed separately by the setup scripts: the small CPU-only build)
+spandrel>=0.4
+transformers>=4.45
+rembg[cpu]>=2.0.60
+pillow
+numpy

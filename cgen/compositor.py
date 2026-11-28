@@ -103,6 +103,7 @@ class SectionRenderer:
         self.g = proj.grid
         self._img = {}
         self._keyed = {}
+        self._dep = {}
         proj.current = section_name
 
     # ---------------------------------------------------------------- assets
@@ -121,6 +122,8 @@ class SectionRenderer:
                     raise RuntimeError(f"{req.key} has not been generated: run `cgen gen {self.proj.root} --section {self.name}`")
                 paths.append(p)
         ims = [_load_rgba(p) for p in paths]
+        if layer.get("depth"):                               # depth maps for parallax: sidecars from enhance.py, else a floor ramp
+            self._dep[key] = [_load_depth(p, im.shape[:2]) for p, im in zip(paths, ims)]
         if layer.get("blur"):                                # depth of field, applied once
             ims = [cv2.GaussianBlur(im, (0, 0), sigmaX=layer["blur"]) for im in ims]
         self._img[key] = ims
@@ -227,6 +230,13 @@ class SectionRenderer:
                 src = _warp(src, tt, o)
             elif kind == "flash":
                 bright += o.get("amount", 0.5) * self.proj.events(o.get("events", "downbeats")).pulse(t, o.get("decay", 8))
+        if L.get("depth"):                                   # 2.5D: near pixels move further than far ones
+            o = L["depth"]
+            dx = self.kv(shot, lid, "depth.x", o.get("x", 0))(u)
+            dy = self.kv(shot, lid, "depth.y", o.get("y", 0))(u)
+            dz = self.kv(shot, lid, "depth.zoom", o.get("zoom", 0))(u)
+            if dx or dy or dz:
+                src = _depth_warp(src, self._dep[(shot.id, lid)][idx], dx, dy, dz)
         if L.get("reveal") is not None:
             rv = self.kv(shot, lid, "reveal", L["reveal"])(u)
             src = _reveal(src, rv, L.get("reveal_mode", "scan"), shot.id)
@@ -428,6 +438,34 @@ def _blend(acc, src, mode):
         acc[..., :3] += src[..., :3]
     else:
         raise ValueError(f"unknown blend '{mode}'")
+
+
+def _load_depth(p, shape):
+    """Depth map for an asset, 0..1 with 1 = nearest: the sidecar enhance.py made, else a ramp (top far, bottom near)."""
+    from .assets import depth_path
+    h, w = shape
+    dp = depth_path(Path(p)) if p is not None else None
+    if dp is not None and dp.exists():
+        d = np.asarray(Image.open(dp), dtype=np.float32)
+        d = d / (65535.0 if d.max() > 255 else 255.0)
+        if d.shape != (h, w):
+            d = cv2.resize(d, (w, h), interpolation=cv2.INTER_CUBIC)
+        return cv2.GaussianBlur(d, (0, 0), 2)                 # soften edges so the warp does not tear outlines
+    return np.repeat(np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None], w, 1)
+
+
+def _depth_warp(src, d, dx, dy, dz):
+    """Parallax from one still: shift by dx, dy (fractions of the image size, at the nearest depth) and push in by dz
+    (extra magnification at the nearest depth). Backward mapping, so revealed areas stretch instead of tearing."""
+    h, w = src.shape[:2]
+    yy, xx = _grid(h, w)
+    s = 1.0 + dz * d
+    cx, cy = w / 2.0, h / 2.0
+    mx = cx + (xx - cx) / s - dx * w * d
+    my = cy + (yy - cy) / s - dy * h * d
+    opaque = src.shape[2] < 4 or src[..., 3].min() > 250
+    return cv2.remap(src, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR,
+                     borderMode=cv2.BORDER_REPLICATE if opaque else cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
 
 
 def _warp(src, t, o):

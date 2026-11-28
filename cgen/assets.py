@@ -161,10 +161,16 @@ def file_name(key: str) -> str:
     return k.replace("/", "_")
 
 
+def depth_path(p: Path) -> Path:
+    """Where an asset's depth map lives (written by import from enhance.py output)."""
+    return p.with_name(p.stem + ".depth.png")
+
+
 def import_folder(store: "Store", reqs, folder, log=print, upscale_to=True):
     """Take images made by hand (e.g. in ChatGPT) from a folder, named by file_name(), into the cache as if generated."""
     folder = Path(folder)
-    have = {p.stem.lower(): p for p in folder.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")}
+    have = {p.stem.lower(): p for p in folder.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")
+            and not p.stem.lower().endswith(".depth")}
     done, missing = [], []
     for req in reqs:
         src = have.get(file_name(req.key).lower())
@@ -179,9 +185,41 @@ def import_folder(store: "Store", reqs, folder, log=print, upscale_to=True):
             im = upscale(im, target)
         p = store._file(req)
         im.save(p)
+        dsrc = src.with_name(src.stem + ".depth.png")              # from enhance.py: 16-bit, white = near
+        if dsrc.exists():
+            d = Image.open(dsrc); d.load()
+            d = d.convert("I;16") if d.mode not in ("I;16", "I") else d
+            d.resize(im.size, Image.BICUBIC).save(depth_path(p))
         store._record(req, p, cached=False)
         with open(store.dir / "ledger.jsonl", "a") as f:
             f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "key": req.key, "provider": "import", "from": src.name}) + "\n")
         done.append(req.key)
     log(f"imported {len(done)}, missing {len(missing)}" + (": " + ", ".join(missing) if missing else ""))
     return done, missing
+
+
+def pack_folder(reqs, folders, out_zip, log=print):
+    """Gather the newest hand-made image for every request (by file_name) from folders into a zip, with
+    kinds.json, for enhance/enhance.py."""
+    import zipfile
+    found = {}
+    for folder in folders:
+        for p in Path(folder).rglob("*"):
+            if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp") and not p.stem.lower().endswith(".depth"):
+                k = p.stem.lower()
+                if k not in found or p.stat().st_mtime > found[k].stat().st_mtime:
+                    found[k] = p
+    kinds, missing = {}, []
+    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as z:
+        for r in reqs:
+            name = file_name(r.key)
+            src = found.get(name.lower())
+            if src is None:
+                missing.append(name); continue
+            if name in kinds:
+                continue
+            kinds[name] = "ref" if r.key.startswith("ref/") else r.kind
+            z.write(src, f"pack/{name}{src.suffix.lower()}")
+        z.writestr("pack/kinds.json", json.dumps(kinds, indent=1, sort_keys=True))
+    log(f"packed {len(kinds)} images into {out_zip}" + (f"; no hand-made file for {len(missing)}: " + ", ".join(missing) if missing else ""))
+    return kinds, missing

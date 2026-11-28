@@ -19,5 +19,6 @@ Generated stills -> 2.5D animation on a musical grid. Python package `cgen` (CLI
 - `cgen/assets.py` content-addressed cache, manifest, ledger, alpha keying fallback.
 - `cgen/providers/` `openai_images.py` (Images API, raw HTTP), `mock.py` (stand-ins).
 - `cgen/compositor.py` layers, camera, puppet ops, fx, grade, captions. `cgen/render.py` workers -> ffmpeg, contact, mux.
+- `enhance/` runs on KC's PC or Colab, not here: upscale / cut-out / depth over a `cgen pack` zip; `cgen import` brings it back (depth maps as `.depth.png` sidecars). Keep `enhance_colab.ipynb` in step with `enhance.py` (a test checks).
 - `docs/SHOTS.md` is the shot-file reference: update it with any new key.
 - `examples/anatomy` is the first project.

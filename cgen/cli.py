@@ -8,6 +8,7 @@
     cgen render  PROJECT --section A [--scale 0.5] [--workers 4] [--audio audio/A.wav]
     cgen prompts PROJECT --section A        write every prompt to out/prompts_A.md (to read, or paste into ChatGPT)
     cgen import  PROJECT --section A [--from FOLDER]   take hand-made images (default PROJECT/incoming/) into the cache
+    cgen pack    PROJECT [--section A] [--out pack.zip]  zip the hand-made images (+ kinds.json) for enhance/enhance.py
 """
 from __future__ import annotations
 import argparse
@@ -33,7 +34,7 @@ def _dotenv(*dirs):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="cgen", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["check", "plan", "gen", "import", "still", "contact", "render", "prompts"])
+    ap.add_argument("cmd", choices=["check", "plan", "gen", "import", "pack", "still", "contact", "render", "prompts"])
     ap.add_argument("project")
     ap.add_argument("--section", "-s", action="append")
     ap.add_argument("--shot", action="append")
@@ -93,6 +94,15 @@ def main(argv=None):
         from .assets import import_folder
         allreq = ref_requests(proj) + all_requests(proj, secs, a.shot)
         import_folder(store, allreq, a.src or root / "incoming")
+        return 0
+
+    if a.cmd == "pack":
+        from .assets import pack_folder
+        allreq = ref_requests(proj) + all_requests(proj, secs, a.shot)
+        out = Path(a.out or root / "out" / "enhance_pack.zip")
+        out.parent.mkdir(exist_ok=True)
+        pack_folder(allreq, [a.src] if a.src else [root / "incoming"], out)
+        print(out)
         return 0
 
     if a.cmd == "prompts":

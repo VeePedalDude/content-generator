@@ -102,3 +102,7 @@ time of writing (check OpenAI's pricing page and set `price_per_image` so `plan`
 ## Licence
 
 Code: MIT. Generated images are yours under OpenAI's terms of use.
+
+## Enhancing hand-made images
+
+`python -m cgen pack PROJECT` zips the hand-made images; `enhance/` (Colab notebook or a PC script) upscales them, cuts out figures and makes depth maps; `python -m cgen import PROJECT --from enhanced` brings them back. See enhance/README.md.
